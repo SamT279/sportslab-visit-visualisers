@@ -1,0 +1,15 @@
+# Exclude local raw source images (logos & normative sheets are already embedded inside the HTML apps)
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Exclude personal HR / Contribution Point application draft
+Contribution_Point_Case.md
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
