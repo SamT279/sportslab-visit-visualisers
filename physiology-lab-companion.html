@@ -521,7 +521,7 @@
     <button class="tab-btn" data-tab="spirometry">1. Lung Function &amp; Height <span class="tab-tag">Everyone</span></button>
     <button class="tab-btn" data-tab="bp">2. Blood Pressure <span class="tab-tag">1 Vol</span></button>
     <button class="tab-btn" data-tab="vo2max">3. Treadmill VO₂ Max <span class="tab-tag">1 Vol</span></button>
-    <button class="tab-btn" data-tab="bodpod">4. BodPod Demo <span class="tab-tag">Science</span></button>
+    <button class="tab-btn" data-tab="bodpod">4. Body Comp. Demo <span class="tab-tag">BodPod &amp; Calipers</span></button>
     <button class="tab-btn" data-tab="wingate">5. Wattbike Wingate <span class="tab-tag">2 Vols</span></button>
     <button class="tab-btn" data-tab="wrapup">6. Class Wrap-Up</button>
   </nav>
@@ -551,7 +551,7 @@
           <span class="pill pill-accent">Spirometry: FVC, FEV₁ &amp; FEV₁/FVC</span>
           <span class="pill pill-rose">Systolic &amp; Diastolic Blood Pressure</span>
           <span class="pill pill-green">VO₂ Max, Cardiac Output &amp; RER</span>
-          <span class="pill pill-purple">Air Displacement Plethysmography (BodPod)</span>
+          <span class="pill pill-purple">Body Composition: BodPod &amp; Skinfold Calipers</span>
           <span class="pill pill-amber">Anaerobic Power &amp; W/kg (Wattbike Wingate)</span>
         </div>
       </div>
@@ -574,8 +574,8 @@
         </div>
         <div class="timeline-card" data-jump="bodpod">
           <div class="timeline-time">Station 4 • Interactive Demo</div>
-          <div class="timeline-title">BodPod Body Composition</div>
-          <div class="timeline-desc">Air Displacement Plethysmography — Explore Boyle's Law (P₁V₁ = P₂V₂), body density, and why BMI ≠ body composition.</div>
+          <div class="timeline-title">Body Comp: BodPod &amp; Skinfolds</div>
+          <div class="timeline-desc">BodPod &amp; Skinfold Calipers — Explore Boyle's Law, 4-site skinfold density equations, and BodPod vs. Calipers vs. BMI.</div>
         </div>
         <div class="timeline-card" data-jump="wingate">
           <div class="timeline-time">Station 5 • 2 Volunteers (Finale)</div>
@@ -601,35 +601,59 @@
     <section id="tab-spirometry" class="station-panel">
       <div class="station-header">
         <div>
-          <span class="station-tag">Station 1 • Everyone Test (Respiratory System)</span>
+          <span class="station-tag">Station 1 • Everyone Test (Respiratory System • Hankinson 1999 Predicted Norms)</span>
           <h2>Lung Function (FVC &amp; FEV₁) &amp; Standing Height</h2>
         </div>
-        <div class="equipment-pill">Equipment: Spirometer &amp; Stadiometer</div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <label for="spiroAgeRef" style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Class Age Ref (Norms):</label>
+          <select id="spiroAgeRef" style="width:auto; padding:6px 10px; font-size:0.84rem;">
+            <option value="14">14 yrs</option>
+            <option value="15">15 yrs</option>
+            <option value="16" selected>16 yrs (GCSE / Yr 11)</option>
+            <option value="17">17 yrs (BTEC / Yr 12)</option>
+            <option value="18">18 yrs (A-Level / Yr 13)</option>
+            <option value="19">19 yrs</option>
+            <option value="20">20 yrs</option>
+          </select>
+          <div class="equipment-pill">Spirometer &amp; Stadiometer</div>
+        </div>
       </div>
 
       <div class="card" style="margin-bottom: 16px;">
         <form id="spiroForm" class="input-row">
-          <div class="field" style="max-width: 150px;">
+          <div class="field" style="max-width: 140px;">
             <label for="spiroLabel">Anonymous ID</label>
-            <input id="spiroLabel" type="text" placeholder="Auto (Student #1)" maxlength="20" />
+            <input id="spiroLabel" type="text" placeholder="Student #1" maxlength="20" />
+          </div>
+          <div class="field" style="max-width: 135px;">
+            <label for="spiroGender">Gender (Norms)</label>
+            <select id="spiroGender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="">Not specified</option>
+            </select>
           </div>
           <div class="field">
             <label for="spiroHeight">Height (cm)</label>
-            <input id="spiroHeight" type="number" step="0.5" min="110" max="225" placeholder="e.g. 172" required />
+            <input id="spiroHeight" type="number" step="0.5" min="91" max="225" placeholder="e.g. 172" required />
           </div>
           <div class="field">
-            <label for="spiroFvc">FVC — Forced Vital Capacity (L)</label>
-            <input id="spiroFvc" type="number" step="0.01" min="1.0" max="9.5" placeholder="e.g. 4.35" required />
+            <label for="spiroFvc">FVC (L)</label>
+            <input id="spiroFvc" type="number" step="0.01" min="0.4" max="9.5" placeholder="e.g. 4.65" required />
           </div>
           <div class="field">
-            <label for="spiroFev1">FEV₁ — Forced Exp. Vol in 1s (L)</label>
-            <input id="spiroFev1" type="number" step="0.01" min="0.5" max="8.5" placeholder="e.g. 3.72" required />
+            <label for="spiroFev1">FEV₁ (L)</label>
+            <input id="spiroFev1" type="number" step="0.01" min="0.4" max="8.5" placeholder="e.g. 3.95" required />
           </div>
           <div style="display:flex; gap:8px;">
             <button type="submit" class="primary">+ Add Reading</button>
-            <button type="button" id="spiroUndoBtn">Undo Last</button>
+            <button type="button" id="spiroUndoBtn">Undo</button>
           </div>
         </form>
+        <div id="spiroPredPreview" class="callout-box" style="margin-top:10px; padding:9px 13px; font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <span><strong>Hankinson et al. (1999) Predicted Norms:</strong> Enter height (cm) to preview predicted FVC &amp; FEV₁ for this age group.</span>
+          <span id="spiroPredPreviewVals" class="text-accent" style="font-weight:700;"></span>
+        </div>
         <div id="spiroValidation" style="margin-top:8px; font-size:0.82rem; color:var(--rose); display:none;"></div>
       </div>
 
@@ -640,7 +664,7 @@
           <div id="spiroTotalSub" class="kpi-sub">0 students recorded</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Class Mean FVC</div>
+          <div class="kpi-label">Class Mean FVC &amp; % Pred</div>
           <div id="spiroMeanFvc" class="kpi-value text-green">—</div>
           <div id="spiroBestFvc" class="kpi-sub">Group highest: —</div>
         </div>
@@ -656,29 +680,30 @@
         </div>
       </div>
 
-      <div class="grid-asymmetric">
+      <div class="grid-asymmetric" style="margin-bottom: 16px;">
         <div class="card">
           <h3>
-            <span>Height vs. FVC Live Scatter Plot (with Trendline)</span>
-            <span class="pill pill-accent">Taller Frame → Larger Thoracic Cavity</span>
+            <span>Height vs. FVC Scatter Plot &amp; Predicted Norm Curves</span>
+            <span id="spiroCurveLegend" class="pill pill-accent">Blue: Male Pred • Rose: Female Pred</span>
           </h3>
           <div class="svg-stage">
-            <svg id="spiroScatterSvg" viewBox="0 0 680 310" width="100%" height="310" role="img" aria-label="Scatter plot of standing height versus forced vital capacity"></svg>
+            <svg id="spiroScatterSvg" viewBox="0 0 680 315" width="100%" height="315" role="img" aria-label="Scatter plot of standing height versus forced vital capacity with Hankinson predicted curves"></svg>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>ID</th>
-                  <th>Height (cm)</th>
+                  <th>Height</th>
                   <th>FVC (L)</th>
+                  <th>% Pred FVC</th>
                   <th>FEV₁ (L)</th>
-                  <th>FEV₁/FVC (%)</th>
+                  <th>FEV₁/FVC</th>
                   <th></th>
                 </tr>
               </thead>
               <tbody id="spiroTableBody">
-                <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Enter height, FVC, and FEV₁ above to start plotting the class graph.</td></tr>
+                <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Enter height, FVC, and FEV₁ above to start plotting against Hankinson (1999) predicted curves.</td></tr>
               </tbody>
             </table>
           </div>
@@ -686,20 +711,40 @@
 
         <div class="card">
           <h3>
-            <span>Volume–Time Spirogram</span>
+            <span>Actual vs. Predicted Spirogram</span>
             <span id="spiroActiveLabel" class="pill pill-green">Reference Curve</span>
           </h3>
           <div class="svg-stage">
-            <svg id="spiroCurveSvg" viewBox="0 0 440 270" width="100%" height="270" role="img" aria-label="Forced expiration spirogram showing FEV1 and FVC"></svg>
+            <svg id="spiroCurveSvg" viewBox="0 0 440 270" width="100%" height="270" role="img" aria-label="Forced expiration spirogram comparing actual versus Hankinson predicted values"></svg>
           </div>
-          <div class="callout-box" style="margin-top:12px; font-size:0.86rem;">
-            <div><strong>FVC (Forced Vital Capacity):</strong> Total volume of air forcefully exhaled after a maximal inhalation.</div>
-            <div style="margin-top:6px;"><strong>FEV₁:</strong> Volume forcefully exhaled in the <strong>first 1.0 second</strong> — tests airway resistance and expiratory power.</div>
+          <div id="spiroPredDetailBox" class="callout-box" style="margin-top:12px; font-size:0.85rem;">
+            <div><strong>FVC (Forced Vital Capacity):</strong> Total volume forcefully exhaled after maximal inhalation.</div>
+            <div style="margin-top:5px;"><strong>FEV₁:</strong> Volume forcefully exhaled in the <strong>first 1.0 second</strong> — tests airway resistance and expiratory power.</div>
           </div>
           <div class="talking-point">
-            <strong>Curriculum Link (GCSE / BTEC / A-Level):</strong> Watch the trendline as more students test — taller individuals generally have larger lungs (higher FVC), whereas <strong>FEV₁/FVC %</strong> measures how freely air flows through the bronchioles (normally ≥70–80%).
+            <strong>Curriculum Link (GCSE / BTEC / A-Level):</strong> Compare each student's actual FVC &amp; FEV₁ against their <strong>Hankinson et al. (1999) predicted value</strong> (80–120% predicted is typical for healthy adolescents; endurance athletes often exceed 100%!).
           </div>
         </div>
+      </div>
+
+      <!-- Collapsible Hankinson (1999) Reference Table -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <strong style="font-size:0.95rem;">SportsLab Spirometry Normative Reference Table (Ages 14–20)</strong>
+            <div style="font-size:0.76rem; color:var(--text-muted);">Reference: Hankinson, J.L., Odencrantz, J.R., Fedan, K.B. (1999) <em>Am J Respir Crit Care Med</em>, 159: 179–187.</div>
+          </div>
+          <div class="mode-pills">
+            <button type="button" class="mode-btn spiro-ref-btn active" data-spiro-ref="male_fvc">Male FVC</button>
+            <button type="button" class="mode-btn spiro-ref-btn" data-spiro-ref="male_fev1">Male FEV₁</button>
+            <button type="button" class="mode-btn spiro-ref-btn" data-spiro-ref="female_fvc">Female FVC</button>
+            <button type="button" class="mode-btn spiro-ref-btn" data-spiro-ref="female_fev1">Female FEV₁</button>
+          </div>
+        </div>
+        <details>
+          <summary style="cursor:pointer; font-size:0.84rem; font-weight:700; color:var(--accent); user-select:none;">Show / Hide Predicted Values Grid (145 cm – 202 cm)</summary>
+          <div id="spiroNormGridWrap" class="table-wrap" style="max-height: 290px;"></div>
+        </details>
       </div>
     </section>
 
@@ -890,93 +935,210 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: BODPOD DEMO ==================== -->
+    <!-- ==================== TAB 4: BODY COMPOSITION DEMO (BODPOD & SKINFOLD CALIPERS) ==================== -->
     <section id="tab-bodpod" class="station-panel">
       <div class="station-header">
         <div>
-          <span class="station-tag">Station 4 • Interactive Science Demo (Zero Pupil Body-Fat Projection)</span>
-          <h2>BodPod: Air Displacement Plethysmography</h2>
+          <span class="station-tag">Station 4 • Interactive Body Composition Demos (Zero Pupil Data Projected)</span>
+          <h2>Body Composition: BodPod &amp; Skinfold Calipers</h2>
         </div>
-        <div class="equipment-pill">Equipment: COSMED BodPod • Boyle's Law (P₁V₁ = P₂V₂)</div>
+        <div class="mode-pills">
+          <button type="button" id="bodyModeBodpodBtn" class="mode-btn active">1. BodPod (Air Displacement)</button>
+          <button type="button" id="bodyModeSkinfoldBtn" class="mode-btn">2. Skinfold Calipers (4-Site)</button>
+        </div>
       </div>
 
       <div class="callout-box" style="margin-bottom:16px; border-left:4px solid var(--green);">
-        <strong>Safeguarding Note:</strong> This interactive panel uses <em>reference athlete simulations</em> to teach the physics of the BodPod without ever projecting a student's personal body mass or body fat percentage.
+        <strong>Safeguarding Note:</strong> Both interactive demos use <em>reference athlete simulations</em> to teach body composition science without ever projecting a student's personal body mass, skinfold thicknesses, or body fat percentage.
       </div>
 
-      <div class="card" style="margin-bottom: 16px;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
-          <strong>Choose an Example Profile or Adjust Body Density:</strong>
-          <div class="mode-pills">
-            <button type="button" class="mode-btn bod-preset active" data-mass="75" data-bf="10" data-label="Endurance / Track Athlete (Demo)">Endurance Athlete (10% BF)</button>
-            <button type="button" class="mode-btn bod-preset" data-mass="85" data-bf="15" data-label="Team Sport Athlete (Demo)">Team Sport Athlete (15% BF)</button>
-            <button type="button" class="mode-btn bod-preset" data-mass="102" data-bf="12" data-label="Muscular Rugby Forward (Demo)">Rugby Forward (High BMI, Low BF)</button>
-            <button type="button" class="mode-btn bod-preset" data-mass="70" data-bf="22" data-label="Active General Adult (Demo)">Active General Adult (22% BF)</button>
-          </div>
-        </div>
-        <div class="input-row">
-          <div class="field">
-            <label for="bodMassSlider">Reference Mass (Demo): <strong id="bodMassLbl" class="text-accent">75 kg</strong></label>
-            <input id="bodMassSlider" type="range" min="45" max="120" step="1" value="75" />
-          </div>
-          <div class="field">
-            <label for="bodBfSlider">Simulated Body Fat %: <strong id="bodBfLbl" class="text-purple">10%</strong></label>
-            <input id="bodBfSlider" type="range" min="6" max="35" step="0.5" value="10" />
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-4" style="margin-bottom: 16px;">
-        <div class="kpi-card">
-          <div class="kpi-label">Displaced Body Volume</div>
-          <div id="bodVolVal" class="kpi-value text-accent">69.7 L</div>
-          <div class="kpi-sub">Measured via chamber pressure</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Body Density (ρ = m ÷ V)</div>
-          <div id="bodDensityVal" class="kpi-value text-green">1.076 g/cm³</div>
-          <div class="kpi-sub">Muscle ~1.10 vs. Fat ~0.90 g/cm³</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Fat-Free Mass (FFM)</div>
-          <div id="bodFfmVal" class="kpi-value text-purple">67.5 kg (90%)</div>
-          <div class="kpi-sub">Muscle, bone, water &amp; organs</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Fat Mass (Siri Eq.)</div>
-          <div id="bodFmVal" class="kpi-value text-amber">7.5 kg (10%)</div>
-          <div class="kpi-sub">%BF = (495 ÷ ρ) − 450</div>
-        </div>
-      </div>
-
-      <div class="grid-asymmetric">
-        <div class="card">
-          <h3>How the BodPod Works: Boyle's Law in Action</h3>
-          <div class="svg-stage">
-            <svg id="bodpodSvg" viewBox="0 0 680 310" width="100%" height="310" role="img" aria-label="BodPod air displacement plethysmography diagram"></svg>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Why Elite Labs Use BodPod Instead of BMI</h3>
-          <div class="callout-box" style="margin-bottom:12px;">
-            <div style="font-size:0.84rem; font-weight:700; color:var(--accent); margin-bottom:6px;">Same Height (1.82 m), Same Mass (102 kg) → Identical BMI of 30.8!</div>
-            <div class="bench-row">
-              <div class="bench-meta"><span>Muscular Rugby Forward (High Density: 1.071 g/cm³)</span><span class="text-green">12% Body Fat</span></div>
-              <div class="bench-track"><div class="bench-fill" style="width:12%; background:var(--green);"></div></div>
+      <!-- MODE A: BODPOD -->
+      <div id="bodpodPane">
+        <div class="card" style="margin-bottom: 16px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <strong>Choose a BodPod Reference Profile or Adjust Body Density:</strong>
+            <div class="mode-pills">
+              <button type="button" class="mode-btn bod-preset active" data-mass="75" data-bf="10" data-label="Endurance / Track Athlete (Demo)">Endurance Athlete (10% BF)</button>
+              <button type="button" class="mode-btn bod-preset" data-mass="85" data-bf="15" data-label="Team Sport Athlete (Demo)">Team Sport Athlete (15% BF)</button>
+              <button type="button" class="mode-btn bod-preset" data-mass="102" data-bf="12" data-label="Muscular Rugby Forward (Demo)">Rugby Forward (High BMI, Low BF)</button>
+              <button type="button" class="mode-btn bod-preset" data-mass="70" data-bf="22" data-label="Active General Adult (Demo)">Active General Adult (22% BF)</button>
             </div>
-            <div class="bench-row" style="margin-bottom:0;">
-              <div class="bench-meta"><span>Untrained Individual (Lower Density: 1.032 g/cm³)</span><span class="text-amber">30% Body Fat</span></div>
-              <div class="bench-track"><div class="bench-fill" style="width:30%; background:var(--amber);"></div></div>
+          </div>
+          <div class="input-row">
+            <div class="field">
+              <label for="bodMassSlider">Reference Mass (Demo): <strong id="bodMassLbl" class="text-accent">75 kg</strong></label>
+              <input id="bodMassSlider" type="range" min="45" max="120" step="1" value="75" />
+            </div>
+            <div class="field">
+              <label for="bodBfSlider">Simulated Body Fat %: <strong id="bodBfLbl" class="text-purple">10%</strong></label>
+              <input id="bodBfSlider" type="range" min="6" max="35" step="0.5" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Displaced Body Volume</div>
+            <div id="bodVolVal" class="kpi-value text-accent">69.7 L</div>
+            <div class="kpi-sub">Measured via chamber pressure</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Body Density (ρ = m ÷ V)</div>
+            <div id="bodDensityVal" class="kpi-value text-green">1.076 g/cm³</div>
+            <div class="kpi-sub">Muscle ~1.10 vs. Fat ~0.90 g/cm³</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Fat-Free Mass (FFM)</div>
+            <div id="bodFfmVal" class="kpi-value text-purple">67.5 kg (90%)</div>
+            <div class="kpi-sub">Muscle, bone, water &amp; organs</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Fat Mass (Siri Eq.)</div>
+            <div id="bodFmVal" class="kpi-value text-amber">7.5 kg (10%)</div>
+            <div class="kpi-sub">%BF = (495 ÷ ρ) − 450</div>
+          </div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <div class="card">
+            <h3>How the BodPod Works: Boyle's Law in Action</h3>
+            <div class="svg-stage">
+              <svg id="bodpodSvg" viewBox="0 0 680 310" width="100%" height="310" role="img" aria-label="BodPod air displacement plethysmography diagram"></svg>
             </div>
           </div>
 
-          <div class="callout-box" style="font-size:0.86rem;">
-            <strong>Why Tight Clothing &amp; Swim Cap Matter:</strong> Loose clothes and hair trap pockets of warm air (isothermal air), which artificially reduces measured body volume and makes body density look artificially high!
+          <div class="card">
+            <h3>Why Elite Labs Use BodPod Instead of BMI</h3>
+            <div class="callout-box" style="margin-bottom:12px;">
+              <div style="font-size:0.84rem; font-weight:700; color:var(--accent); margin-bottom:6px;">Same Height (1.82 m), Same Mass (102 kg) → Identical BMI of 30.8!</div>
+              <div class="bench-row">
+                <div class="bench-meta"><span>Muscular Rugby Forward (High Density: 1.071 g/cm³)</span><span class="text-green">12% Body Fat</span></div>
+                <div class="bench-track"><div class="bench-fill" style="width:12%; background:var(--green);"></div></div>
+              </div>
+              <div class="bench-row" style="margin-bottom:0;">
+                <div class="bench-meta"><span>Untrained Individual (Lower Density: 1.032 g/cm³)</span><span class="text-amber">30% Body Fat</span></div>
+                <div class="bench-track"><div class="bench-fill" style="width:30%; background:var(--amber);"></div></div>
+              </div>
+            </div>
+
+            <div class="callout-box" style="font-size:0.86rem;">
+              <strong>Why Tight Clothing &amp; Swim Cap Matter:</strong> Loose clothes and hair trap pockets of warm air (isothermal air), which artificially reduces measured body volume and makes body density look artificially high!
+            </div>
+
+            <div class="talking-point">
+              <strong>Physics Link:</strong> Just like Archimedes' bathtub (hydrostatic weighing) — except using <strong>air instead of water</strong>! Because muscle &amp; bone are denser (~1.10 g/cm³) than fat (~0.90 g/cm³), a higher overall body density means a higher proportion of Fat-Free Mass.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: SKINFOLD CALIPERS DEMO -->
+      <div id="skinfoldPane" style="display:none;">
+        <div class="card" style="margin-bottom: 16px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <strong>4-Site Skinfold Caliper Demo (Durnin &amp; Womersley, 1974):</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <select id="sfSexAge" style="width:auto; padding:6px 10px; font-size:0.82rem;">
+                <option value="m17" selected>Male Ref (16–19 yrs)</option>
+                <option value="f17">Female Ref (16–19 yrs)</option>
+                <option value="m20">Male Ref (20–29 yrs)</option>
+                <option value="f20">Female Ref (20–29 yrs)</option>
+              </select>
+              <div class="mode-pills">
+                <button type="button" class="mode-btn sf-preset active" data-sf="4,7,9,10">Lean Athlete (30 mm)</button>
+                <button type="button" class="mode-btn sf-preset" data-sf="6,11,13,15">Team Sport (45 mm)</button>
+                <button type="button" class="mode-btn sf-preset" data-sf="9,15,18,22">Active Adult (64 mm)</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid-4">
+            <div class="field">
+              <label for="sfBiceps">1. Biceps: <strong id="sfBicepsLbl" class="text-accent">4.0 mm</strong></label>
+              <input id="sfBiceps" type="range" min="2" max="25" step="0.5" value="4" />
+            </div>
+            <div class="field">
+              <label for="sfTriceps">2. Triceps: <strong id="sfTricepsLbl" class="text-green">7.0 mm</strong></label>
+              <input id="sfTriceps" type="range" min="3" max="35" step="0.5" value="7" />
+            </div>
+            <div class="field">
+              <label for="sfSubscap">3. Subscapular: <strong id="sfSubscapLbl" class="text-purple">9.0 mm</strong></label>
+              <input id="sfSubscap" type="range" min="4" max="35" step="0.5" value="9" />
+            </div>
+            <div class="field">
+              <label for="sfSupra">4. Suprailiac (Iliac Crest): <strong id="sfSupraLbl" class="text-amber">10.0 mm</strong></label>
+              <input id="sfSupra" type="range" min="4" max="40" step="0.5" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Sum of 4 Skinfolds (Σ4)</div>
+            <div id="sfSumVal" class="kpi-value text-accent">30.0 mm</div>
+            <div class="kpi-sub">Often tracked directly in elite sport!</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Log₁₀ (Sum of 4)</div>
+            <div id="sfLogVal" class="kpi-value text-purple">1.477</div>
+            <div class="kpi-sub">Non-linear skinfold → density link</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Estimated Density (D)</div>
+            <div id="sfDensVal" class="kpi-value text-green">1.069 g/cm³</div>
+            <div class="kpi-sub">Durnin &amp; Womersley (1974)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Simulated Body Fat %</div>
+            <div id="sfBfVal" class="kpi-value text-amber">13.1%</div>
+            <div class="kpi-sub">Siri Eq. (Reference Demo Only)</div>
+          </div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <div class="card">
+            <h3>4-Site ISAK / Durnin &amp; Womersley Landmarks &amp; Pinch Principle</h3>
+            <div class="svg-stage">
+              <svg id="skinfoldSvg" viewBox="0 0 680 310" width="100%" height="310" role="img" aria-label="4-site skinfold caliper anatomical sites and pinch diagram"></svg>
+            </div>
           </div>
 
-          <div class="talking-point">
-            <strong>Physics Link:</strong> Just like Archimedes' bathtub (hydrostatic weighing) — except using <strong>air instead of water</strong>! Because muscle &amp; bone are denser (~1.10 g/cm³) than fat (~0.90 g/cm³), a higher overall body density means a higher proportion of Fat-Free Mass.
+          <div class="card">
+            <h3>Comparing Body Composition Methods (Exam Gold!)</h3>
+            <div class="table-wrap" style="max-height:none; margin-top:0; margin-bottom:12px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Measures</th>
+                    <th>Validity</th>
+                    <th>Key Trade-Off</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong class="text-accent">BodPod</strong></td>
+                    <td>Whole-body volume &amp; density</td>
+                    <td class="text-green"><strong>Very High</strong></td>
+                    <td>Expensive, lab-fixed, needs tight kit</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-amber">Skinfold Calipers</strong></td>
+                    <td>Subcutaneous fat thickness (mm)</td>
+                    <td class="text-accent"><strong>Good</strong> (with ISAK skill)</td>
+                    <td>Portable &amp; low-cost, but high inter-tester error</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-muted">BMI</strong></td>
+                    <td>Mass ÷ Height²</td>
+                    <td class="text-rose"><strong>Low</strong> for athletes</td>
+                    <td>Cannot tell muscle from fat!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="talking-point" style="margin-top:0;">
+              <strong>Applied Sport Science Tip:</strong> Because converting skinfolds into <code>% Body Fat</code> adds equation error (~3–4%), elite sports scientists often track the raw <strong>Sum of Skinfolds (mm)</strong> over a season instead (using Harpenden calipers at constant 10 g/mm² jaw pressure, read after 2 seconds!).
+            </div>
           </div>
         </div>
       </div>
@@ -1127,10 +1289,10 @@
           <p id="wrapVo2Note" class="kpi-sub" style="font-size:0.9rem;">Log stages in Station 3 to show peak VO₂max.</p>
         </div>
         <div class="card">
-          <span class="pill pill-purple">Station 4 • BodPod Demo</span>
-          <h3 style="margin-top:10px;">Air Displacement Physics</h3>
-          <div class="kpi-value text-purple" style="margin:8px 0;">P₁V₁ = P₂V₂</div>
-          <p class="kpi-sub" style="font-size:0.9rem;">Boyle's Law measures body volume &amp; density — separating muscle from fat.</p>
+          <span class="pill pill-purple">Station 4 • BodPod &amp; Skinfold Calipers</span>
+          <h3 style="margin-top:10px;">Body Composition Physics</h3>
+          <div class="kpi-value text-purple" style="margin:8px 0;">Density &amp; Σ4</div>
+          <p class="kpi-sub" style="font-size:0.9rem;">Boyle's Law (BodPod) &amp; 4-site skinfold calipers — comparing validity, reliability &amp; BMI.</p>
         </div>
         <div class="card" style="grid-column: span 2;">
           <span class="pill pill-amber">Station 5 • Wattbike Wingate Finale</span>
@@ -1160,7 +1322,7 @@
       <p style="font-size:0.9rem; color:var(--text-muted);">Engineered for school outreach visits with zero personal data collection, transmission, or storage:</p>
       <ul>
         <li><strong>Zero Personal Data (No PII):</strong> Anonymous IDs only (Student #1, Volunteer A/B) — no names, DOBs, photos, or school IDs.</li>
-        <li><strong>Body Composition &amp; Mass Safeguarding:</strong> BodPod uses reference demo profiles only; Wattbike Wingate focuses on Power (W) and Power-to-Weight (W/kg) without projecting raw pupil body mass.</li>
+        <li><strong>Body Composition &amp; Mass Safeguarding:</strong> Both the BodPod and Skinfold Calipers demos use reference simulations only (zero pupil body mass, skinfolds, or body fat % entered or projected); Wattbike Wingate records Power (W) and W/kg without raw pupil mass.</li>
         <li><strong>100% Offline Execution:</strong> Browser CSP (<code>default-src 'none'; connect-src 'none'</code>) guarantees zero external requests.</li>
         <li><strong>Ephemeral RAM-Only State:</strong> No cookies, <code>localStorage</code>, or databases. Reloading or clicking <em>Reset Session</em> wipes memory permanently.</li>
       </ul>
@@ -1181,11 +1343,15 @@
       const state = {
         shieldMass: true,
         logos: { cccu: BAKED_CCCU_LOGO, sportslab: BAKED_SPORTSLAB_LOGO },
-        spiro: [],   // { label, heightCm, fvc, fev1, ratio }
+        spiroAgeRef: 16,
+        spiroRefTab: 'male_fvc',
+        spiro: [],   // { label, gender, heightCm, fvc, fev1, ratio }
         selectedSpiroIdx: -1,
         bp: { sys: 116, dia: 74, hr: 68 },
         vo2: [],     // { stage, vo2, hr, rer, rpe }
+        bodyCompMode: 'bodpod',
         bodpod: { massKg: 75, bfPct: 10, label: 'Endurance / Track Athlete (Demo)' },
+        skinfold: { sexAge: 'm17', biceps: 4, triceps: 7, subscap: 9, supra: 10 },
         wingate: { aPeak: null, aWkg: null, aMean: null, bPeak: null, bWkg: null, bMean: null }
       };
 
@@ -1251,7 +1417,30 @@
         renderSchoolReport();
       }
 
-      // ================= STATION 1: SPIROMETRY & HEIGHT =================
+      // ================= STATION 1: SPIROMETRY & HEIGHT (HANKINSON 1999 NORMS) =================
+      // Hankinson, Odencrantz & Fedan (1999) NHANES III Spirometric Reference Equations (Am J Respir Crit Care Med 159: 179-187)
+      function predictSpiro(sex, metric, age, h) {
+        if (!sex || !h || !age) return null;
+        if (sex === 'male') {
+          if (age < 20) {
+            return metric === 'fev1'
+              ? -0.7453 - 0.04106 * age + 0.004477 * age * age + 0.00014098 * h * h
+              : -0.2584 - 0.20415 * age + 0.010133 * age * age + 0.00018642 * h * h;
+          }
+          return metric === 'fev1'
+            ? 0.5536 - 0.01303 * age - 0.000172 * age * age + 0.00014098 * h * h
+            : -0.1933 + 0.00064 * age - 0.000269 * age * age + 0.00018642 * h * h;
+        }
+        if (age < 18) {
+          return metric === 'fev1'
+            ? -0.8710 + 0.06537 * age + 0.00011496 * h * h
+            : -1.2082 + 0.05916 * age + 0.00014815 * h * h;
+        }
+        return metric === 'fev1'
+          ? 0.4333 - 0.00361 * age - 0.000194 * age * age + 0.00011496 * h * h
+          : -0.3560 + 0.01870 * age - 0.000382 * age * age + 0.00014815 * h * h;
+      }
+
       function computePearson(xs, ys) {
         const n = xs.length;
         if (n < 3) return null;
@@ -1269,11 +1458,75 @@
         return { r, slope, intercept };
       }
 
+      function updateSpiroPredPreview() {
+        const h = parseFloat($('spiroHeight').value);
+        const g = $('spiroGender').value;
+        const fvc = parseFloat($('spiroFvc').value);
+        const fev1 = parseFloat($('spiroFev1').value);
+        const age = state.spiroAgeRef;
+        if (Number.isNaN(h) || h < 90 || h > 225) {
+          $('spiroPredPreviewVals').textContent = '';
+          return;
+        }
+        if (g === 'male' || g === 'female') {
+          const pFvc = predictSpiro(g, 'fvc', age, h);
+          const pFev1 = predictSpiro(g, 'fev1', age, h);
+          const lbl = g === 'male' ? 'Male' : 'Female';
+          let txt = `Pred (${lbl}, ${age}y): FVC ${pFvc.toFixed(2)} L • FEV₁ ${pFev1.toFixed(2)} L`;
+          if (!Number.isNaN(fvc) && pFvc > 0) txt += `  |  Actual FVC: ${Math.round((fvc / pFvc) * 100)}% pred`;
+          if (!Number.isNaN(fev1) && pFev1 > 0) txt += ` • FEV₁: ${Math.round((fev1 / pFev1) * 100)}% pred`;
+          $('spiroPredPreviewVals').textContent = txt;
+        } else {
+          const mFvc = predictSpiro('male', 'fvc', age, h);
+          const fFvc = predictSpiro('female', 'fvc', age, h);
+          $('spiroPredPreviewVals').textContent = `Pred FVC (${age}y): Male ${mFvc.toFixed(2)} L • Female ${fFvc.toFixed(2)} L`;
+        }
+      }
+
+      ['spiroHeight', 'spiroGender', 'spiroFvc', 'spiroFev1'].forEach((id) => {
+        $(id).addEventListener('input', updateSpiroPredPreview);
+        $(id).addEventListener('change', updateSpiroPredPreview);
+      });
+
+      $('spiroAgeRef').addEventListener('change', () => {
+        state.spiroAgeRef = Number($('spiroAgeRef').value) || 16;
+        updateSpiroPredPreview();
+        renderSpirometry();
+        renderWrapUp();
+      });
+
+      document.querySelectorAll('.spiro-ref-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.spiroRefTab = btn.dataset.spiroRef;
+          document.querySelectorAll('.spiro-ref-btn').forEach((b) => b.classList.toggle('active', b.dataset.spiroRef === state.spiroRefTab));
+          renderSpiroNormGrid();
+        });
+      });
+
+      function renderSpiroNormGrid() {
+        const [sex, metric] = state.spiroRefTab.split('_');
+        const heights = [145, 149, 152, 156, 160, 164, 168, 172, 175, 179, 183, 187, 191, 194, 198, 202];
+        const ages = [14, 15, 16, 17, 18, 19, 20];
+        const head = `<tr><th>Height (cm)</th>${ages.map((a) => `<th style="${a === state.spiroAgeRef ? 'color:var(--accent); background:var(--accent-soft);' : ''}">Age ${a}</th>`).join('')}</tr>`;
+        const rows = heights.map((h) => `
+          <tr>
+            <td><strong>${h} cm</strong></td>
+            ${ages.map((a) => {
+              const val = predictSpiro(sex, metric, a, h);
+              const hi = a === state.spiroAgeRef ? 'background:var(--accent-soft); font-weight:700; color:var(--accent);' : '';
+              return `<td style="${hi}">${val.toFixed(2)}</td>`;
+            }).join('')}
+          </tr>
+        `).join('');
+        $('spiroNormGridWrap').innerHTML = `<table><thead>${head}</thead><tbody>${rows}</tbody></table>`;
+      }
+
       $('spiroForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const heightCm = parseFloat($('spiroHeight').value);
         const fvc = parseFloat($('spiroFvc').value);
         const fev1 = parseFloat($('spiroFev1').value);
+        const gender = $('spiroGender').value;
         const warn = $('spiroValidation');
         if (Number.isNaN(heightCm) || Number.isNaN(fvc) || Number.isNaN(fev1)) return;
         if (fev1 > fvc) {
@@ -1284,9 +1537,12 @@
         warn.style.display = 'none';
         const label = $('spiroLabel').value.trim() || `Student #${state.spiro.length + 1}`;
         const ratio = (fev1 / fvc) * 100;
-        state.spiro.push({ label, heightCm, fvc, fev1, ratio });
+        state.spiro.push({ label, gender, heightCm, fvc, fev1, ratio });
         state.selectedSpiroIdx = state.spiro.length - 1;
+        const prevGender = gender;
         $('spiroForm').reset();
+        $('spiroGender').value = prevGender;
+        updateSpiroPredPreview();
         $('spiroHeight').focus();
         renderSpirometry();
         renderWrapUp();
@@ -1304,6 +1560,13 @@
         const list = state.spiro;
         const c = themeColors();
         const n = list.length;
+        const age = state.spiroAgeRef;
+        $('spiroCurveLegend').textContent = `Age ${age} Pred Curves: Male (Blue) • Female (Rose)`;
+
+        const predPcts = list.map((d) => {
+          const p = (d.gender === 'male' || d.gender === 'female') ? predictSpiro(d.gender, 'fvc', age, d.heightCm) : null;
+          return p && p > 0 ? (d.fvc / p) * 100 : null;
+        }).filter((v) => v !== null);
 
         if (!n) {
           $('spiroTotalL').textContent = '0.0 L';
@@ -1319,10 +1582,13 @@
           const bestFvc = Math.max(...list.map((d) => d.fvc));
           const meanRatio = list.reduce((s, d) => s + d.ratio, 0) / n;
           const footballs = Math.round(totalL / 5.5);
+          const meanPredPct = predPcts.length ? predPcts.reduce((a, b) => a + b, 0) / predPcts.length : null;
           $('spiroTotalL').textContent = `${totalL.toFixed(1)} L`;
           $('spiroTotalSub').textContent = `${n} students (≈ ${footballs} footballs of air!)`;
           $('spiroMeanFvc').textContent = `${meanFvc.toFixed(2)} L`;
-          $('spiroBestFvc').textContent = `Group highest: ${bestFvc.toFixed(2)} L`;
+          $('spiroBestFvc').textContent = meanPredPct
+            ? `Avg ${meanPredPct.toFixed(0)}% of Hankinson pred • Best: ${bestFvc.toFixed(2)} L`
+            : `Group highest: ${bestFvc.toFixed(2)} L`;
           $('spiroMeanRatio').textContent = `${meanRatio.toFixed(1)}%`;
 
           const stats = computePearson(list.map((d) => d.heightCm), list.map((d) => d.fvc));
@@ -1338,18 +1604,31 @@
         // Table
         const tbody = $('spiroTableBody');
         if (!n) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Enter height, FVC, and FEV₁ above to start plotting the class graph.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Enter height, FVC, and FEV₁ above to plot against Hankinson (1999) predicted curves.</td></tr>';
         } else {
-          tbody.innerHTML = list.map((d, i) => `
-            <tr data-spiro-idx="${i}" style="cursor:pointer; ${i === state.selectedSpiroIdx ? 'background:var(--accent-soft);' : ''}">
-              <td><strong>${escapeHtml(d.label)}</strong></td>
-              <td>${d.heightCm.toFixed(1)}</td>
-              <td class="text-green"><strong>${d.fvc.toFixed(2)}</strong></td>
-              <td class="text-accent">${d.fev1.toFixed(2)}</td>
-              <td class="text-purple"><strong>${d.ratio.toFixed(1)}%</strong></td>
-              <td><button type="button" data-del-spiro="${i}" style="padding:3px 8px; font-size:0.74rem; min-height:28px;">✕</button></td>
-            </tr>
-          `).join('');
+          tbody.innerHTML = list.map((d, i) => {
+            const pFvc = (d.gender === 'male' || d.gender === 'female') ? predictSpiro(d.gender, 'fvc', age, d.heightCm) : null;
+            const pct = pFvc ? Math.round((d.fvc / pFvc) * 100) : null;
+            const pctPill = pct !== null
+              ? `<span class="pill ${pct >= 100 ? 'pill-green' : pct >= 80 ? 'pill-accent' : 'pill-amber'}">${pct}%</span>`
+              : '<span style="color:var(--text-muted);">—</span>';
+            const gBadge = d.gender === 'male'
+              ? ' <span class="pill pill-accent" style="padding:1px 5px; font-size:0.66rem;">M</span>'
+              : d.gender === 'female'
+                ? ' <span class="pill pill-rose" style="padding:1px 5px; font-size:0.66rem;">F</span>'
+                : '';
+            return `
+              <tr data-spiro-idx="${i}" style="cursor:pointer; ${i === state.selectedSpiroIdx ? 'background:var(--accent-soft);' : ''}">
+                <td><strong>${escapeHtml(d.label)}</strong>${gBadge}</td>
+                <td>${d.heightCm.toFixed(1)} cm</td>
+                <td class="text-green"><strong>${d.fvc.toFixed(2)}</strong></td>
+                <td>${pctPill}</td>
+                <td class="text-accent">${d.fev1.toFixed(2)}</td>
+                <td class="text-purple"><strong>${d.ratio.toFixed(1)}%</strong></td>
+                <td><button type="button" data-del-spiro="${i}" style="padding:3px 8px; font-size:0.74rem; min-height:28px;">✕</button></td>
+              </tr>
+            `;
+          }).join('');
           tbody.querySelectorAll('tr[data-spiro-idx]').forEach((tr) => {
             tr.addEventListener('click', (ev) => {
               if (ev.target.dataset.delSpiro !== undefined) return;
@@ -1368,23 +1647,23 @@
           });
         }
 
-        // Scatter Plot: Height vs FVC
-        const W = 680, H = 310;
+        // Scatter Plot: Height vs FVC + Hankinson (1999) Predicted Male & Female Curves
+        const W = 680, H = 315;
         const pad = { top: 24, right: 24, bottom: 44, left: 56 };
         const pW = W - pad.left - pad.right;
         const pH = H - pad.top - pad.bottom;
 
-        const minH = n ? Math.floor((Math.min(...list.map((d) => d.heightCm)) - 6) / 5) * 5 : 145;
-        const maxH = n ? Math.ceil((Math.max(...list.map((d) => d.heightCm)) + 6) / 5) * 5 : 195;
-        const hSpan = Math.max(20, maxH - minH);
+        const minH = n ? Math.min(150, Math.floor((Math.min(...list.map((d) => d.heightCm)) - 6) / 5) * 5) : 145;
+        const maxH = n ? Math.max(190, Math.ceil((Math.max(...list.map((d) => d.heightCm)) + 6) / 5) * 5) : 195;
+        const hSpan = Math.max(25, maxH - minH);
         const minV = 1.5;
-        const maxV = n ? Math.max(6.0, Math.ceil((Math.max(...list.map((d) => d.fvc)) + 0.6) * 2) / 2) : 6.5;
+        const maxPredTop = predictSpiro('male', 'fvc', age, maxH);
+        const maxV = Math.max(6.0, Math.ceil((Math.max(maxPredTop, n ? Math.max(...list.map((d) => d.fvc)) : 5.5) + 0.5) * 2) / 2);
 
         const xS = (v) => pad.left + ((v - minH) / hSpan) * pW;
         const yS = (v) => pad.top + pH - ((v - minV) / (maxV - minV)) * pH;
 
         let svg = '';
-        // Gridlines
         for (let v = 2; v <= maxV; v += 1) {
           const y = yS(v);
           svg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${c.grid}" stroke-width="1" />`;
@@ -1399,56 +1678,95 @@
         svg += `<text x="${pad.left + pW / 2}" y="${H - 6}" text-anchor="middle" fill="${c.muted}" font-size="11" font-weight="700">Standing Height (cm)</text>`;
         svg += `<text x="16" y="${pad.top + pH / 2}" text-anchor="middle" fill="${c.muted}" font-size="11" font-weight="700" transform="rotate(-90 16 ${pad.top + pH / 2})">FVC (Litres)</text>`;
 
+        // Draw Hankinson (1999) Predicted Male & Female FVC Curves
+        const buildPredLine = (sex) => {
+          const pts = [];
+          for (let i = 0; i <= 24; i++) {
+            const h = minH + (i / 24) * hSpan;
+            const v = Math.max(minV, Math.min(maxV, predictSpiro(sex, 'fvc', age, h)));
+            pts.push(`${xS(h).toFixed(1)},${yS(v).toFixed(1)}`);
+          }
+          return pts.join(' ');
+        };
+        const mPredEnd = Math.max(minV, Math.min(maxV, predictSpiro('male', 'fvc', age, maxH)));
+        const fPredEnd = Math.max(minV, Math.min(maxV, predictSpiro('female', 'fvc', age, maxH)));
+        svg += `<polyline points="${buildPredLine('male')}" fill="none" stroke="${c.accent}" stroke-width="2" stroke-dasharray="6 4" opacity="0.85" />`;
+        svg += `<text x="${W - pad.right - 4}" y="${yS(mPredEnd) - 5}" text-anchor="end" fill="${c.accent}" font-size="9.5" font-weight="800">Male Pred (${age}y)</text>`;
+        svg += `<polyline points="${buildPredLine('female')}" fill="none" stroke="${c.rose}" stroke-width="2" stroke-dasharray="6 4" opacity="0.85" />`;
+        svg += `<text x="${W - pad.right - 4}" y="${yS(fPredEnd) + 12}" text-anchor="end" fill="${c.rose}" font-size="9.5" font-weight="800">Female Pred (${age}y)</text>`;
+
         if (!n) {
-          svg += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${c.muted}" font-size="14">Add students above to watch the Height vs. Lung Capacity trend appear live!</text>`;
+          svg += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${c.muted}" font-size="13.5">Add students above to compare live readings against Hankinson (1999) predicted curves!</text>`;
         } else {
           const stats = computePearson(list.map((d) => d.heightCm), list.map((d) => d.fvc));
           if (stats) {
-            const x1 = minH, y1 = stats.slope * x1 + stats.intercept;
-            const x2 = maxH, y2 = stats.slope * x2 + stats.intercept;
-            const cy1 = Math.max(minV, Math.min(maxV, y1));
-            const cy2 = Math.max(minV, Math.min(maxV, y2));
-            svg += `<line x1="${xS(x1)}" y1="${yS(cy1)}" x2="${xS(x2)}" y2="${yS(cy2)}" stroke="${c.amber}" stroke-width="2.5" stroke-dasharray="7 4" />`;
-            svg += `<text x="${W - pad.right - 4}" y="${pad.top + 14}" text-anchor="end" fill="${c.amber}" font-size="11" font-weight="700">Trendline (r = ${stats.r >= 0 ? '+' : ''}${stats.r.toFixed(2)})</text>`;
+            const cy1 = Math.max(minV, Math.min(maxV, stats.slope * minH + stats.intercept));
+            const cy2 = Math.max(minV, Math.min(maxV, stats.slope * maxH + stats.intercept));
+            svg += `<line x1="${xS(minH)}" y1="${yS(cy1)}" x2="${xS(maxH)}" y2="${yS(cy2)}" stroke="${c.amber}" stroke-width="2.2" stroke-dasharray="3 3" />`;
+            svg += `<text x="${pad.left + 8}" y="${pad.top + 14}" text-anchor="start" fill="${c.amber}" font-size="10.5" font-weight="800">Class Trendline (r = ${stats.r >= 0 ? '+' : ''}${stats.r.toFixed(2)})</text>`;
           }
           list.forEach((d, i) => {
             const cx = xS(d.heightCm);
             const cy = yS(d.fvc);
             const isSel = i === state.selectedSpiroIdx;
-            svg += `<circle cx="${cx}" cy="${cy}" r="${isSel ? 8.5 : 6.5}" fill="${isSel ? c.accent : c.green}" stroke="${c.bg}" stroke-width="2" />`;
+            const dotCol = d.gender === 'male' ? c.accent : d.gender === 'female' ? c.rose : c.green;
+            svg += `<circle cx="${cx}" cy="${cy}" r="${isSel ? 8.5 : 6.5}" fill="${dotCol}" stroke="${isSel ? c.amber : c.bg}" stroke-width="${isSel ? 3 : 2}" />`;
             if (list.length <= 18 || isSel) {
-              svg += `<text x="${cx}" y="${cy - 11}" text-anchor="middle" fill="${isSel ? c.accent : c.text}" font-size="10" font-weight="700">#${i + 1}</text>`;
+              svg += `<text x="${cx}" y="${cy - 11}" text-anchor="middle" fill="${isSel ? c.amber : c.text}" font-size="10" font-weight="700">#${i + 1}</text>`;
             }
           });
         }
         $('spiroScatterSvg').innerHTML = svg;
 
-        // Volume-Time Spirogram Curve for selected or reference
-        const active = n ? list[Math.max(0, state.selectedSpiroIdx)] : { label: 'Reference Example', fvc: 4.4, fev1: 3.7, ratio: 84.1 };
-        $('spiroActiveLabel').textContent = n ? `${active.label} (${active.ratio.toFixed(0)}%)` : 'Reference Curve (84%)';
-        drawSpirogram(active);
+        // Volume-Time Spirogram Curve (Actual vs Predicted)
+        const active = n
+          ? list[Math.max(0, state.selectedSpiroIdx)]
+          : { label: 'Reference Example', gender: 'male', heightCm: 172, fvc: 4.58, fev1: 3.91, ratio: 85.4 };
+        const pFvc = (active.gender === 'male' || active.gender === 'female') ? predictSpiro(active.gender, 'fvc', age, active.heightCm) : null;
+        const pFev1 = (active.gender === 'male' || active.gender === 'female') ? predictSpiro(active.gender, 'fev1', age, active.heightCm) : null;
+
+        $('spiroActiveLabel').textContent = n
+          ? `${active.label}${pFvc ? ' • ' + Math.round((active.fvc / pFvc) * 100) + '% Pred' : ''}`
+          : 'Reference Curve (100% Pred)';
+
+        if (n && pFvc && pFev1) {
+          $('spiroPredDetailBox').innerHTML = `
+            <div><strong>${escapeHtml(active.label)} (${active.heightCm.toFixed(0)} cm, ${active.gender === 'male' ? 'Male' : 'Female'} Age ${age} Norm):</strong></div>
+            <div style="margin-top:5px;">• <strong>FVC:</strong> ${active.fvc.toFixed(2)} L vs. Predicted <strong>${pFvc.toFixed(2)} L</strong> (<strong>${Math.round((active.fvc / pFvc) * 100)}%</strong>)</div>
+            <div style="margin-top:3px;">• <strong>FEV₁:</strong> ${active.fev1.toFixed(2)} L vs. Predicted <strong>${pFev1.toFixed(2)} L</strong> (<strong>${Math.round((active.fev1 / pFev1) * 100)}%</strong>) • Ratio: <strong>${active.ratio.toFixed(1)}%</strong></div>
+          `;
+        } else {
+          $('spiroPredDetailBox').innerHTML = `
+            <div><strong>FVC (Forced Vital Capacity):</strong> Total volume forcefully exhaled after maximal inhalation.</div>
+            <div style="margin-top:5px;"><strong>FEV₁:</strong> Volume forcefully exhaled in the <strong>first 1.0 second</strong> — tests airway resistance and expiratory power.</div>
+          `;
+        }
+        drawSpirogram(active, pFvc, pFev1);
+        renderSpiroNormGrid();
       }
 
-      function drawSpirogram(d) {
+      function drawSpirogram(d, predFvc, predFev1) {
         const c = themeColors();
         const W = 440, H = 270;
         const pad = { top: 24, right: 24, bottom: 40, left: 48 };
         const pW = W - pad.left - pad.right;
         const pH = H - pad.top - pad.bottom;
         const maxT = 6.0;
-        const maxV = Math.max(5.5, Math.ceil(d.fvc + 0.8));
+        const maxV = Math.max(5.5, Math.ceil(Math.max(d.fvc, predFvc || 0) + 0.8));
         const xS = (t) => pad.left + (t / maxT) * pW;
         const yS = (v) => pad.top + pH - (v / maxV) * pH;
 
-        // Exponential forced-expiration model passing exactly through (1.0, fev1) and approaching fvc
-        const ratio = Math.min(0.97, Math.max(0.35, d.fev1 / d.fvc));
-        const k = -Math.log(1 - ratio);
-        const pts = [];
-        for (let i = 0; i <= 60; i++) {
-          const t = (i / 60) * maxT;
-          const v = d.fvc * (1 - Math.exp(-k * t));
-          pts.push(`${xS(t).toFixed(1)},${yS(v).toFixed(1)}`);
-        }
+        const makeCurve = (fvcVal, fev1Val) => {
+          const r = Math.min(0.97, Math.max(0.35, fev1Val / fvcVal));
+          const k = -Math.log(1 - r);
+          const pts = [];
+          for (let i = 0; i <= 60; i++) {
+            const t = (i / 60) * maxT;
+            const v = fvcVal * (1 - Math.exp(-k * t));
+            pts.push(`${xS(t).toFixed(1)},${yS(v).toFixed(1)}`);
+          }
+          return pts.join(' ');
+        };
 
         let svg = '';
         for (let v = 0; v <= maxV; v += 1) {
@@ -1462,20 +1780,25 @@
         }
         svg += `<text x="${pad.left + pW / 2}" y="${H - 6}" text-anchor="middle" fill="${c.muted}" font-size="10.5" font-weight="700">Forced Expiration Time (seconds)</text>`;
 
-        // Area fill
-        svg += `<polygon points="${pad.left},${yS(0)} ${pts.join(' ')} ${xS(maxT)},${yS(0)}" fill="${c.accent}" fill-opacity="0.14" />`;
-        svg += `<polyline points="${pts.join(' ')}" fill="none" stroke="${c.accent}" stroke-width="3" stroke-linecap="round" />`;
+        // Predicted dashed reference spirogram
+        if (predFvc && predFev1) {
+          const predPts = makeCurve(predFvc, predFev1);
+          svg += `<polyline points="${predPts}" fill="none" stroke="${c.amber}" stroke-width="2" stroke-dasharray="5 4" opacity="0.9" />`;
+          svg += `<text x="${W - pad.right}" y="${yS(predFvc) + 12}" text-anchor="end" fill="${c.amber}" font-size="9.5" font-weight="700">Pred FVC: ${predFvc.toFixed(2)} L</text>`;
+        }
 
-        // FVC plateau line
+        const actualPts = makeCurve(d.fvc, d.fev1);
+        svg += `<polygon points="${pad.left},${yS(0)} ${actualPts} ${xS(maxT)},${yS(0)}" fill="${c.accent}" fill-opacity="0.14" />`;
+        svg += `<polyline points="${actualPts}" fill="none" stroke="${c.accent}" stroke-width="3" stroke-linecap="round" />`;
+
         const yFvc = yS(d.fvc);
-        svg += `<line x1="${pad.left}" y1="${yFvc}" x2="${W - pad.right}" y2="${yFvc}" stroke="${c.green}" stroke-width="1.5" stroke-dasharray="5 4" />`;
-        svg += `<text x="${W - pad.right}" y="${yFvc - 5}" text-anchor="end" fill="${c.green}" font-size="11" font-weight="700">FVC = ${d.fvc.toFixed(2)} L</text>`;
+        svg += `<line x1="${pad.left}" y1="${yFvc}" x2="${W - pad.right}" y2="${yFvc}" stroke="${c.green}" stroke-width="1.4" stroke-dasharray="4 4" />`;
+        svg += `<text x="${W - pad.right}" y="${yFvc - 5}" text-anchor="end" fill="${c.green}" font-size="10.5" font-weight="800">Actual FVC = ${d.fvc.toFixed(2)} L</text>`;
 
-        // 1-second FEV1 marker
         const x1 = xS(1.0), y1 = yS(d.fev1);
         svg += `<line x1="${x1}" y1="${yS(0)}" x2="${x1}" y2="${y1}" stroke="${c.purple}" stroke-width="2" stroke-dasharray="4 3" />`;
         svg += `<circle cx="${x1}" cy="${y1}" r="6" fill="${c.purple}" stroke="${c.bg}" stroke-width="2" />`;
-        svg += `<text x="${x1 + 10}" y="${y1 + 4}" fill="${c.purple}" font-size="11" font-weight="800">FEV₁ = ${d.fev1.toFixed(2)} L (${d.ratio.toFixed(0)}%)</text>`;
+        svg += `<text x="${x1 + 10}" y="${y1 + 4}" fill="${c.purple}" font-size="10.5" font-weight="800">FEV₁ = ${d.fev1.toFixed(2)} L (${d.ratio.toFixed(0)}%)</text>`;
 
         $('spiroCurveSvg').innerHTML = svg;
       }
@@ -1839,6 +2162,121 @@
         });
       });
 
+      // Body Composition Mode Switcher (BodPod vs Skinfold Calipers)
+      $('bodyModeBodpodBtn').addEventListener('click', () => {
+        state.bodyCompMode = 'bodpod';
+        $('bodyModeBodpodBtn').classList.add('active');
+        $('bodyModeSkinfoldBtn').classList.remove('active');
+        $('bodpodPane').style.display = 'block';
+        $('skinfoldPane').style.display = 'none';
+        updateBodPod();
+      });
+      $('bodyModeSkinfoldBtn').addEventListener('click', () => {
+        state.bodyCompMode = 'skinfold';
+        $('bodyModeSkinfoldBtn').classList.add('active');
+        $('bodyModeBodpodBtn').classList.remove('active');
+        $('bodpodPane').style.display = 'none';
+        $('skinfoldPane').style.display = 'block';
+        updateSkinfold();
+      });
+
+      // Durnin & Womersley (1974) 4-Site Skinfold Demo (Biceps, Triceps, Subscapular, Suprailiac)
+      const DW_COEFFS = {
+        m17: { c: 1.1620, m: 0.0630, lbl: 'Male 16–19 yrs' },
+        f17: { c: 1.1549, m: 0.0678, lbl: 'Female 16–19 yrs' },
+        m20: { c: 1.1631, m: 0.0632, lbl: 'Male 20–29 yrs' },
+        f20: { c: 1.1599, m: 0.0717, lbl: 'Female 20–29 yrs' }
+      };
+
+      function updateSkinfold() {
+        const b = parseFloat($('sfBiceps').value);
+        const t = parseFloat($('sfTriceps').value);
+        const sc = parseFloat($('sfSubscap').value);
+        const sp = parseFloat($('sfSupra').value);
+        const key = $('sfSexAge').value;
+        state.skinfold = { sexAge: key, biceps: b, triceps: t, subscap: sc, supra: sp };
+
+        const sum = b + t + sc + sp;
+        const logSum = Math.log10(sum);
+        const eq = DW_COEFFS[key] || DW_COEFFS.m17;
+        const dens = eq.c - eq.m * logSum;
+        const bf = Math.max(3, Math.min(50, (495 / dens) - 450));
+
+        $('sfBicepsLbl').textContent = `${b.toFixed(1)} mm`;
+        $('sfTricepsLbl').textContent = `${t.toFixed(1)} mm`;
+        $('sfSubscapLbl').textContent = `${sc.toFixed(1)} mm`;
+        $('sfSupraLbl').textContent = `${sp.toFixed(1)} mm`;
+        $('sfSumVal').textContent = `${sum.toFixed(1)} mm`;
+        $('sfLogVal').textContent = logSum.toFixed(3);
+        $('sfDensVal').textContent = `${dens.toFixed(3)} g/cm³`;
+        $('sfBfVal').textContent = `${bf.toFixed(1)}%`;
+
+        const c = themeColors();
+        const fatBarH = Math.min(34, Math.max(8, (sum / 110) * 34));
+
+        $('skinfoldSvg').innerHTML = `
+          <!-- Left: Front View (Biceps & Suprailiac) -->
+          <rect x="18" y="18" width="188" height="274" rx="14" fill="${c.bg}" stroke="${c.grid}" stroke-width="1.4" />
+          <text x="112" y="40" text-anchor="middle" fill="${c.accent}" font-size="11" font-weight="800">FRONT VIEW (2 SITES)</text>
+          <circle cx="112" cy="76" r="18" fill="${c.grid}" />
+          <path d="M84 102 Q112 96 140 102 L154 176 L138 178 L132 132 L130 228 L116 228 L112 184 L108 228 L94 228 L92 132 L86 178 L70 176 Z" fill="${c.grid}" />
+          <!-- Site 1: Biceps -->
+          <circle cx="144" cy="136" r="7" fill="${c.accent}" stroke="#fff" stroke-width="2" />
+          <line x1="151" y1="136" x2="195" y2="112" stroke="${c.accent}" stroke-width="1.5" />
+          <text x="112" y="252" text-anchor="middle" fill="${c.accent}" font-size="10.5" font-weight="800">1. Biceps: ${b.toFixed(1)} mm</text>
+          <!-- Site 4: Suprailiac -->
+          <circle cx="128" cy="176" r="7" fill="${c.amber}" stroke="#fff" stroke-width="2" />
+          <text x="112" y="272" text-anchor="middle" fill="${c.amber}" font-size="10.5" font-weight="800">4. Suprailiac: ${sp.toFixed(1)} mm</text>
+
+          <!-- Middle: Back View (Triceps & Subscapular) -->
+          <rect x="220" y="18" width="188" height="274" rx="14" fill="${c.bg}" stroke="${c.grid}" stroke-width="1.4" />
+          <text x="314" y="40" text-anchor="middle" fill="${c.green}" font-size="11" font-weight="800">BACK VIEW (2 SITES)</text>
+          <circle cx="314" cy="76" r="18" fill="${c.grid}" />
+          <path d="M286 102 Q314 96 342 102 L356 176 L340 178 L334 132 L332 228 L318 228 L314 184 L310 228 L296 228 L294 132 L288 178 L272 176 Z" fill="${c.grid}" />
+          <!-- Site 2: Triceps -->
+          <circle cx="346" cy="136" r="7" fill="${c.green}" stroke="#fff" stroke-width="2" />
+          <text x="314" y="252" text-anchor="middle" fill="${c.green}" font-size="10.5" font-weight="800">2. Triceps: ${t.toFixed(1)} mm</text>
+          <!-- Site 3: Subscapular -->
+          <circle cx="326" cy="132" r="7" fill="${c.purple}" stroke="#fff" stroke-width="2" />
+          <text x="314" y="272" text-anchor="middle" fill="${c.purple}" font-size="10.5" font-weight="800">3. Subscapular: ${sc.toFixed(1)} mm</text>
+
+          <!-- Right: Skinfold Pinch Cross-Section & Equation -->
+          <rect x="422" y="18" width="240" height="142" rx="14" fill="${c.bg}" stroke="${c.amber}" stroke-width="1.5" />
+          <text x="542" y="39" text-anchor="middle" fill="${c.amber}" font-size="10.5" font-weight="800">CALIPER PINCH CROSS-SECTION</text>
+          <!-- Muscle layer -->
+          <rect x="444" y="114" width="196" height="32" rx="6" fill="${c.rose}" fill-opacity="0.35" stroke="${c.rose}" stroke-width="1.4" />
+          <text x="542" y="134" text-anchor="middle" fill="${c.rose}" font-size="10" font-weight="700">Underlying Muscle (Do NOT pinch!)</text>
+          <!-- Subcutaneous fat fold lifted -->
+          <path d="M444 110 L506 110 Q522 ${108 - fatBarH * 1.4} 542 ${104 - fatBarH * 1.45} Q562 ${108 - fatBarH * 1.4} 578 110 L640 110" fill="${c.amber}" fill-opacity="0.28" stroke="${c.amber}" stroke-width="2.5" />
+          <!-- Caliper Jaws -->
+          <line x1="494" y1="74" x2="518" y2="82" stroke="${c.accent}" stroke-width="4" stroke-linecap="round" />
+          <line x1="590" y1="74" x2="566" y2="82" stroke="${c.accent}" stroke-width="4" stroke-linecap="round" />
+          <text x="542" y="60" text-anchor="middle" fill="${c.text}" font-size="9.5" font-weight="700">Double layer: Skin + Subcutaneous Fat</text>
+
+          <!-- Equation Card -->
+          <rect x="422" y="172" width="240" height="120" rx="14" fill="${c.bg}" stroke="${c.purple}" stroke-width="1.5" />
+          <text x="436" y="194" fill="${c.purple}" font-size="10.5" font-weight="800">DURNIN &amp; WOMERSLEY (${eq.lbl})</text>
+          <text x="436" y="216" fill="${c.text}" font-size="11.5" font-weight="700">Σ4 = ${sum.toFixed(1)} mm → log₁₀(Σ4) = ${logSum.toFixed(3)}</text>
+          <text x="436" y="238" fill="${c.green}" font-size="11.5" font-weight="700">D = ${eq.c.toFixed(4)} − ${eq.m.toFixed(4)} × log₁₀(Σ4)</text>
+          <text x="436" y="258" fill="${c.green}" font-size="12" font-weight="800">D = ${dens.toFixed(3)} g/cm³</text>
+          <text x="436" y="278" fill="${c.amber}" font-size="11.5" font-weight="800">Siri Eq. → ${bf.toFixed(1)}% Body Fat (Demo)</text>
+        `;
+      }
+
+      ['sfBiceps', 'sfTriceps', 'sfSubscap', 'sfSupra', 'sfSexAge'].forEach((id) => {
+        $(id).addEventListener('input', updateSkinfold);
+        $(id).addEventListener('change', updateSkinfold);
+      });
+      document.querySelectorAll('.sf-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sf-preset').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const [b, t, sc, sp] = btn.dataset.sf.split(',');
+          $('sfBiceps').value = b; $('sfTriceps').value = t; $('sfSubscap').value = sc; $('sfSupra').value = sp;
+          updateSkinfold();
+        });
+      });
+
       // ================= STATION 5: WATTBIKE WINGATE =================
       function syncWingate() {
         const numOrNull = (id) => {
@@ -2140,8 +2578,8 @@
 
           <div class="report-stations">
             <div class="report-st-box" style="border-left-color:#0284c7;">
-              <div style="font-weight:800; margin-bottom:3px;">1. Lung Function &amp; Height (Spirometry)</div>
-              <div><strong>FVC</strong> measures total forced exhalation volume; <strong>FEV₁</strong> measures volume expelled in 1 second. Taller frames tend to have larger FVC, while <strong>FEV₁/FVC</strong> reflects airway patency.</div>
+              <div style="font-weight:800; margin-bottom:3px;">1. Lung Function &amp; Height (Spirometry • Hankinson 1999)</div>
+              <div><strong>FVC</strong> measures total forced exhalation volume; <strong>FEV₁</strong> measures volume expelled in 1 second. Readings were benchmarked against <strong>Hankinson et al. (1999)</strong> height- and age-predicted reference curves.</div>
             </div>
             <div class="report-st-box" style="border-left-color:#e11d48;">
               <div style="font-weight:800; margin-bottom:3px;">2. Blood Pressure Demo (${Math.round(state.bp.sys)}/${Math.round(state.bp.dia)} mmHg)</div>
@@ -2152,8 +2590,8 @@
               <div>Maximal oxygen uptake (<code>VO₂ = Q × a-vO₂ diff</code>) reflects the combined ceiling of heart, lungs, blood, and working muscle mitochondria. Confirmed via VO₂ plateau &amp; RER ≥ 1.10.</div>
             </div>
             <div class="report-st-box" style="border-left-color:#7c3aed;">
-              <div style="font-weight:800; margin-bottom:3px;">4. BodPod Demo (Air Displacement Plethysmography)</div>
-              <div>Uses <strong>Boyle's Law</strong> (<code>P₁V₁ = P₂V₂</code>) to measure body volume &amp; density — separating dense Fat-Free Mass (~1.10 g/cm³) from Fat Mass (~0.90 g/cm³), overcoming BMI's limitations.</div>
+              <div style="font-weight:800; margin-bottom:3px;">4. Body Composition Demos (BodPod &amp; Skinfold Calipers)</div>
+              <div><strong>BodPod</strong> uses Boyle's Law (<code>P₁V₁ = P₂V₂</code>) to measure whole-body density; <strong>4-Site Skinfold Calipers</strong> (Durnin &amp; Womersley, 1974) estimate density from subcutaneous fatfolds — both far more valid than BMI for athletes.</div>
             </div>
             <div class="report-st-box" style="grid-column: span 2; border-left-color:#d97706;">
               <div style="font-weight:800; margin-bottom:3px;">5. Wattbike 30-Second Wingate Showdown</div>
@@ -2171,7 +2609,7 @@
             <ol>
               <li>Why might two students have very different FVC values in litres yet almost identical <code>FEV₁/FVC</code> percentages?</li>
               <li>Why does a high-level track sprinter care about both <strong>Peak Power (W)</strong> and <strong>Power-to-Weight (W/kg)</strong> during a 30-second Wingate test?</li>
-              <li>Explain why BMI can misclassify a muscular rugby player as "obese", and how the BodPod's density measurement avoids that error.</li>
+              <li>Compare <strong>BodPod</strong>, <strong>Skinfold Calipers</strong>, and <strong>BMI</strong> in terms of validity, tester reliability, cost, and portability — which would you choose for a school sports team vs. an Olympic lab?</li>
             </ol>
           </div>
 
@@ -2251,15 +2689,17 @@
       $('wrapResetBtn').addEventListener('click', () => { if (confirm('Wipe all in-memory session data now?')) resetAll(); });
 
       $('demoBtn').addEventListener('click', () => {
+        state.spiroAgeRef = 16;
+        $('spiroAgeRef').value = '16';
         state.spiro = [
-          { label: 'Student #1', heightCm: 162, fvc: 3.45, fev1: 2.98, ratio: 86.4 },
-          { label: 'Student #2', heightCm: 171, fvc: 4.30, fev1: 3.65, ratio: 84.9 },
-          { label: 'Student #3', heightCm: 178, fvc: 4.95, fev1: 4.10, ratio: 82.8 },
-          { label: 'Student #4', heightCm: 158, fvc: 3.20, fev1: 2.75, ratio: 85.9 },
-          { label: 'Student #5', heightCm: 184, fvc: 5.50, fev1: 4.52, ratio: 82.2 },
-          { label: 'Student #6', heightCm: 168, fvc: 4.05, fev1: 3.48, ratio: 85.9 },
-          { label: 'Student #7', heightCm: 175, fvc: 4.68, fev1: 3.85, ratio: 82.3 },
-          { label: 'Student #8', heightCm: 181, fvc: 5.15, fev1: 4.30, ratio: 83.5 }
+          { label: 'Student #1', gender: 'female', heightCm: 162, fvc: 3.75, fev1: 3.24, ratio: 86.4 },
+          { label: 'Student #2', gender: 'male',   heightCm: 172, fvc: 4.68, fev1: 3.96, ratio: 84.6 },
+          { label: 'Student #3', gender: 'male',   heightCm: 179, fvc: 5.18, fev1: 4.32, ratio: 83.4 },
+          { label: 'Student #4', gender: 'female', heightCm: 158, fvc: 3.48, fev1: 3.01, ratio: 86.5 },
+          { label: 'Student #5', gender: 'male',   heightCm: 184, fvc: 5.62, fev1: 4.65, ratio: 82.7 },
+          { label: 'Student #6', gender: 'female', heightCm: 168, fvc: 4.08, fev1: 3.52, ratio: 86.3 },
+          { label: 'Student #7', gender: 'female', heightCm: 174, fvc: 4.35, fev1: 3.74, ratio: 86.0 },
+          { label: 'Student #8', gender: 'male',   heightCm: 176, fvc: 4.92, fev1: 4.12, ratio: 83.7 }
         ];
         state.selectedSpiroIdx = 7;
 
@@ -2288,6 +2728,7 @@
         renderBp();
         renderVo2();
         updateBodPod();
+        updateSkinfold();
         renderWingate();
         renderWrapUp();
       }

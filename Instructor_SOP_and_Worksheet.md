@@ -82,13 +82,13 @@
 ## Part 2A: Physiology Instructor / Technician SOP
 
 ### Pre-Session Setup (15 mins before arrival)
-- Prepare and calibrate: **Spirometer** (with single-use disposable mouthpieces/filters & nose clips), **Stadiometer**, **Blood Pressure Monitor / Sphygmomanometer**, **Motorised Treadmill & Online Gas Analyser** (calibrated to room air & reference gas), **BodPod** (demo ready), and **2 × Wattbikes**.
+- Prepare and calibrate: **Spirometer** (with single-use disposable mouthpieces/filters & nose clips), **Stadiometer**, **Blood Pressure Monitor / Sphygmomanometer**, **Motorised Treadmill & Online Gas Analyser** (calibrated to room air & reference gas), **BodPod** & **Harpenden / ISAK Skinfold Calipers** (demo ready), and **2 × Wattbikes**.
 - Open `physiology-lab-companion.html` (Tab 0: Briefing) on the lab projector / tablet, confirm session memory is clean, and set out consent / health screening forms and Student Worksheets.
 
 ### Station 1 — Everyone Test: Lung Function (FVC & FEV₁) & Standing Height *(Visualiser: Tab 1)*
 - **Equipment:** Spirometer & Stadiometer
-- **Action:** Measure each student's standing height (`cm`, shoes off). Fit a fresh disposable mouthpiece, instruct maximal inhalation followed by a sharp, maximal forced exhalation until lungs empty (~6 s). Record anonymous `Student #1, #2…` Height (`cm`), `FVC` (`L`), and `FEV₁` (`L`) into Tab 1.
-- **Talking Point:** *"Watch the live Height vs. FVC scatter plot and trendline build! Taller frames usually have larger thoracic cavities and higher FVC, whereas your **FEV₁/FVC ratio (%)** tells us how freely air flows out in the first second (typically 75–85% in healthy airways)."*
+- **Action:** Set the **Class Age Reference (14–20 yrs)** in Tab 1 to match the visiting year group. Measure each student's standing height (`cm`, shoes off). Fit a fresh disposable mouthpiece, instruct maximal inhalation followed by a sharp, maximal forced exhalation until lungs empty (~6 s). Record anonymous `Student #1, #2…`, optional `Male / Female` (for **Hankinson et al., 1999** predicted norms), Height (`cm`), `FVC` (`L`), and `FEV₁` (`L`) into Tab 1.
+- **Talking Point:** *"Watch the live Height vs. FVC scatter plot build against the dashed **Hankinson (1999) predicted norm curves**! Taller frames usually have larger thoracic cavities and higher FVC, your **% Predicted FVC / FEV₁** compares you against the population norm for your height and age (typically ≥80% is within the normal range), and your **FEV₁/FVC ratio (%)** tells us how freely air flows out in the first second (typically 75–85% in healthy airways)."*
 
 ### Station 2 — Blood Pressure Demonstration *(Visualiser: Tab 2)*
 - **Equipment:** Blood Pressure Monitor / Sphygmomanometer (1 Volunteer)
@@ -101,9 +101,9 @@
 - **Action:** Fit HR strap and mask/mouthpiece cleanly. Start progressive incremental protocol (increasing speed and/or gradient each stage). Enter Stage label, `VO₂` (`ml/kg/min`), `HR` (`bpm`), and optional `RER` & `RPE (6–20)` live into Tab 3 to build the dual-axis progression curve and check VO₂ plateau (`ΔVO₂ < 2.1`) and `RER ≥ 1.10`.
 - **Talking Point:** *"Recall the Fick Equation: $\text{VO}_2 = Q \times \text{a-vO}_2\text{ diff}$. Watch RER climb from ~0.80 (mixed fat/carb) to 1.00 (pure carbohydrate) and past 1.10 as anaerobic lactic acid buffering produces excess CO₂."*
 
-### Station 4 — BodPod Demo: Air Displacement Plethysmography *(Visualiser: Tab 4)*
-- **Equipment:** COSMED BodPod (Concept Demo — Zero Pupil Body Composition Projected)
-- **Action:** Walk students around the BodPod chamber and explain the tight clothing/swim-cap calibration principle. Use Tab 4's **reference athlete presets & interactive sliders** (Endurance Athlete, Team Sport, Muscular Rugby Forward) to demonstrate Boyle's Law ($P_1 V_1 = P_2 V_2$), Body Density ($\rho = m \div V$), and why two people with identical BMI (`30.8`) can have completely different body fat percentages.
+### Station 4 — Body Composition Demos: BodPod & Skinfold Calipers *(Visualiser: Tab 4)*
+- **Equipment:** COSMED BodPod & Harpenden / ISAK Skinfold Calipers *(Concept Demos — Zero Pupil Body Composition Projected)*
+- **Action:** Walk students around the BodPod chamber and explain the tight clothing/swim-cap calibration principle, then demonstrate standard 4-site skinfold caliper technique (**Biceps, Triceps, Subscapular, Suprailiac** — pinching a double layer of skin + subcutaneous fat without muscle). Use Tab 4's two interactive demo modes (**BodPod** and **Skinfold Calipers — Durnin & Womersley, 1974**) with *reference athlete simulations* to compare **BodPod vs. Skinfold Calipers vs. BMI** on validity, tester reliability, cost, and portability.
 
 ### Station 5 — Wattbike 30-Second Wingate Finale *(Visualiser: Tab 5)*
 - **Equipment:** 2 × Wattbikes (2 Volunteers)
@@ -121,8 +121,8 @@
 **Name:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ &nbsp;&nbsp;&nbsp;&nbsp; **Date:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
 1. **Station 1 — Lung Function & Height (Spirometry):**  
-   - My Height: \_\_\_\_\_\_ cm &nbsp;|&nbsp; My FVC: \_\_\_\_\_\_ L &nbsp;|&nbsp; My FEV₁: \_\_\_\_\_\_ L &nbsp;|&nbsp; My FEV₁/FVC Ratio: \_\_\_\_\_\_ %  
-   - What trend did the class scatter plot show between standing height and FVC?  
+   - My Height: \_\_\_\_\_\_ cm &nbsp;|&nbsp; My FVC: \_\_\_\_\_\_ L *(Pred: \_\_\_\_\_\_ L)* &nbsp;|&nbsp; My FEV₁: \_\_\_\_\_\_ L *(Pred: \_\_\_\_\_\_ L)* &nbsp;|&nbsp; FEV₁/FVC Ratio: \_\_\_\_\_\_ %  
+   - How did the class results compare to the **Hankinson (1999) predicted norm curves** as standing height increased?  
      \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 2. **Station 2 — Blood Pressure Demo:**  
    - Demo Reading: \_\_\_\_\_\_ / \_\_\_\_\_\_ mmHg &nbsp;|&nbsp; Pulse Pressure: \_\_\_\_\_\_ mmHg  
@@ -132,8 +132,8 @@
    - Volunteer Peak VO₂: \_\_\_\_\_\_ ml/kg/min &nbsp;|&nbsp; Max HR: \_\_\_\_\_\_ bpm &nbsp;|&nbsp; Peak RER: \_\_\_\_\_\_  
    - State two lab criteria used to confirm a performer has reached true maximal effort (VO₂max):  
      \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-4. **Station 4 — BodPod Body Composition Demo:**  
-   - Explain how the BodPod uses **Boyle's Law** and **body density** to estimate body fat, and why it is more valid than BMI for muscular athletes:  
+4. **Station 4 — Body Composition Demos (BodPod & 4-Site Skinfold Calipers):**  
+   - Explain how the **BodPod** (Boyle's Law) and **4-Site Skinfold Calipers** (Biceps, Triceps, Subscapular, Suprailiac) estimate body fat %, and give one advantage and one limitation of each compared with BMI:  
      \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 5. **Station 5 — Wattbike 30 s Wingate Showdown:**  
    - Vol A: \_\_\_\_\_\_ W (\_\_\_\_\_\_ W/kg) &nbsp;|&nbsp; Vol B: \_\_\_\_\_\_ W (\_\_\_\_\_\_ W/kg)  
