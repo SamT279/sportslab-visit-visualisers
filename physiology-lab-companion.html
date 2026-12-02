@@ -579,8 +579,8 @@
         </div>
         <div class="timeline-card" data-jump="wingate">
           <div class="timeline-time">Station 5 • 2 Volunteers (Finale)</div>
-          <div class="timeline-title">Wattbike Wingate Showdown</div>
-          <div class="timeline-desc">30-Second All-Out Sprint — Compare Peak Power (W) vs. Power-to-Weight (W/kg) and anaerobic energy system fatigue.</div>
+          <div class="timeline-title">Wattbike Anaerobic Showdown</div>
+          <div class="timeline-desc">30s Wingate or 6s Peak Power — Compare Peak Power (W) vs. Power-to-Weight (W/kg) and anaerobic energy systems.</div>
         </div>
         <div class="timeline-card" data-jump="wrapup">
           <div class="timeline-time">End of Session</div>
@@ -1148,16 +1148,22 @@
     <section id="tab-wingate" class="station-panel">
       <div class="station-header">
         <div>
-          <span class="station-tag">Station 5 • 2 Volunteers Finale (Anaerobic Power &amp; Fatigue)</span>
-          <h2>Wattbike 30-Second Wingate Showdown</h2>
+          <span class="station-tag">Station 5 • 2 Volunteers Finale (Anaerobic Power &amp; Energy Systems)</span>
+          <h2 id="winHeading">Wattbike 30-Second Wingate Showdown</h2>
         </div>
-        <div class="equipment-pill">Equipment: Wattbike Pro / Trainer • Peak Power (W) &amp; Power-to-Weight (W/kg)</div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <div class="mode-pills" role="group" aria-label="Wattbike test duration protocol">
+            <button type="button" id="winMode30Btn" class="mode-btn active">30s Wingate</button>
+            <button type="button" id="winMode6Btn" class="mode-btn">6s Peak Power</button>
+          </div>
+          <div class="equipment-pill">Wattbike Pro / Trainer • W &amp; W/kg</div>
+        </div>
       </div>
 
       <div class="card" style="margin-bottom: 16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <strong>Head-to-Head Results Entry (Anonymous Volunteers)</strong>
-          <span style="font-size:0.8rem; color:var(--text-muted);">Enter Peak Power (W) &amp; Power-to-Weight (W/kg) directly from the Wattbike display (Mean 30s Power is optional — raw body mass stays completely off-screen!).</span>
+          <span id="winEntryHint" style="font-size:0.8rem; color:var(--text-muted);">Enter Peak Power (W) &amp; Power-to-Weight (W/kg) directly from the Wattbike display (Mean 30s Power is optional — raw body mass stays completely off-screen!).</span>
         </div>
 
         <div class="grid-2">
@@ -1173,8 +1179,8 @@
                 <input id="winAWkg" type="number" step="0.1" min="2" max="25" placeholder="e.g. 12.8" />
               </div>
               <div class="field">
-                <label for="winAMean">Mean 30s Power (W, opt.)</label>
-                <input id="winAMean" type="number" step="1" min="50" max="1500" placeholder="e.g. 585" />
+                <label id="winAMeanLbl" for="winAMean">Mean 30s Power (W, opt.)</label>
+                <input id="winAMean" type="number" step="1" min="50" max="2000" placeholder="e.g. 585" />
               </div>
             </div>
           </div>
@@ -1191,8 +1197,8 @@
                 <input id="winBWkg" type="number" step="0.1" min="2" max="25" placeholder="e.g. 13.6" />
               </div>
               <div class="field">
-                <label for="winBMean">Mean 30s Power (W, opt.)</label>
-                <input id="winBMean" type="number" step="1" min="50" max="1500" placeholder="e.g. 560" />
+                <label id="winBMeanLbl" for="winBMean">Mean 30s Power (W, opt.)</label>
+                <input id="winBMean" type="number" step="1" min="50" max="2000" placeholder="e.g. 560" />
               </div>
             </div>
           </div>
@@ -1221,18 +1227,18 @@
         <div class="card">
           <h3>Absolute (W) vs. Relative (W/kg) Comparison</h3>
           <div class="svg-stage">
-            <svg id="wingateBarSvg" viewBox="0 0 520 275" width="100%" height="275" role="img" aria-label="Volunteer A versus Volunteer B Wingate peak power and power to weight comparison"></svg>
+            <svg id="wingateBarSvg" viewBox="0 0 520 275" width="100%" height="275" role="img" aria-label="Volunteer A versus Volunteer B Wattbike peak power and power to weight comparison"></svg>
           </div>
         </div>
         <div class="card">
-          <h3>30-Second Wingate Power &amp; Energy Systems Profile</h3>
+          <h3 id="winCurveTitle">30-Second Wingate Power &amp; Energy Systems Profile</h3>
           <div class="svg-stage">
-            <svg id="wingateCurveSvg" viewBox="0 0 520 275" width="100%" height="275" role="img" aria-label="30 second Wingate anaerobic power decay curve"></svg>
+            <svg id="wingateCurveSvg" viewBox="0 0 520 275" width="100%" height="275" role="img" aria-label="Wattbike anaerobic power profile curve"></svg>
           </div>
         </div>
       </div>
 
-      <div class="talking-point">
+      <div id="winTalkingPoint" class="talking-point">
         <strong>GCSE / BTEC / A-Level Finale Link:</strong> In seconds <strong>0–10 s</strong>, the <strong>ATP–PCr system</strong> delivers explosive Peak Power. From <strong>10–30 s</strong>, phosphocreatine depletes and <strong>Anaerobic Glycolysis</strong> takes over — causing the steep drop in watts as H⁺ ions accumulate. Notice why a lighter cyclist with fewer raw Watts can still win <strong>Power-to-Weight (W/kg)</strong> on a hill climb!
       </div>
     </section>
@@ -1295,8 +1301,8 @@
           <p class="kpi-sub" style="font-size:0.9rem;">Boyle's Law (BodPod) &amp; 4-site skinfold calipers — comparing validity, reliability &amp; BMI.</p>
         </div>
         <div class="card" style="grid-column: span 2;">
-          <span class="pill pill-amber">Station 5 • Wattbike Wingate Finale</span>
-          <h3 style="margin-top:10px;">30-Second Anaerobic Showdown</h3>
+          <span class="pill pill-amber">Station 5 • Wattbike Anaerobic Finale</span>
+          <h3 id="wrapWingateTitle" style="margin-top:10px;">30-Second Wingate Showdown</h3>
           <div id="wrapWingate" class="kpi-value text-amber" style="margin:8px 0;">—</div>
           <p id="wrapWingateNote" class="kpi-sub" style="font-size:0.9rem;">Enter Volunteer A &amp; B Peak Power and Power-to-Weight in Station 5.</p>
         </div>
@@ -1352,7 +1358,7 @@
         bodyCompMode: 'bodpod',
         bodpod: { massKg: 75, bfPct: 10, label: 'Endurance / Track Athlete (Demo)' },
         skinfold: { sexAge: 'm17', biceps: 4, triceps: 7, subscap: 9, supra: 10 },
-        wingate: { aPeak: null, aWkg: null, aMean: null, bPeak: null, bWkg: null, bMean: null }
+        wingate: { mode: '30s', aPeak: null, aWkg: null, aMean: null, bPeak: null, bWkg: null, bMean: null }
       };
 
       const $ = (id) => document.getElementById(id);
@@ -2277,13 +2283,41 @@
         });
       });
 
-      // ================= STATION 5: WATTBIKE WINGATE =================
+      // ================= STATION 5: WATTBIKE (30s WINGATE OR 6s PEAK POWER) =================
+      function setWingateMode(mode) {
+        state.wingate.mode = mode === '6s' ? '6s' : '30s';
+        const is6s = state.wingate.mode === '6s';
+        $('winMode30Btn').classList.toggle('active', !is6s);
+        $('winMode6Btn').classList.toggle('active', is6s);
+        $('winHeading').textContent = is6s
+          ? 'Wattbike 6-Second Peak Power Showdown'
+          : 'Wattbike 30-Second Wingate Showdown';
+        $('winEntryHint').textContent = is6s
+          ? 'Enter Peak Power (W) & Power-to-Weight (W/kg) from the 6-second Wattbike Peak Power test (Mean 6s Power is optional — raw body mass stays off-screen!).'
+          : 'Enter Peak Power (W) & Power-to-Weight (W/kg) directly from the Wattbike display (Mean 30s Power is optional — raw body mass stays completely off-screen!).';
+        $('winAMeanLbl').textContent = is6s ? 'Mean 6s Power (W, opt.)' : 'Mean 30s Power (W, opt.)';
+        $('winBMeanLbl').textContent = is6s ? 'Mean 6s Power (W, opt.)' : 'Mean 30s Power (W, opt.)';
+        $('winAMean').placeholder = is6s ? 'e.g. 810' : 'e.g. 585';
+        $('winBMean').placeholder = is6s ? 'e.g. 740' : 'e.g. 560';
+        $('winCurveTitle').textContent = is6s
+          ? '6-Second Peak Power Profile (Pure ATP–PCr System)'
+          : '30-Second Wingate Power & Energy Systems Profile';
+        $('winTalkingPoint').innerHTML = is6s
+          ? '<strong>GCSE / BTEC / A-Level Finale Link (6s Peak Power):</strong> A 6-second all-out sprint isolates the <strong>ATP–PCr (Phosphocreatine) alactic system</strong> and <strong>Type IIx fast-twitch</strong> neuromuscular recruitment — measuring explosive sprint power <em>before</em> significant lactic acid / H⁺ accumulation occurs. Notice why a lighter athlete with fewer raw Watts can still win <strong>Power-to-Weight (W/kg)</strong>!'
+          : '<strong>GCSE / BTEC / A-Level Finale Link (30s Wingate):</strong> In seconds <strong>0–10 s</strong>, the <strong>ATP–PCr system</strong> delivers explosive Peak Power. From <strong>10–30 s</strong>, phosphocreatine depletes and <strong>Anaerobic Glycolysis</strong> takes over — causing the steep drop in watts as H⁺ ions accumulate. Notice why a lighter cyclist with fewer raw Watts can still win <strong>Power-to-Weight (W/kg)</strong> on a hill climb!';
+        renderWingate();
+        renderWrapUp();
+      }
+      $('winMode30Btn').addEventListener('click', () => setWingateMode('30s'));
+      $('winMode6Btn').addEventListener('click', () => setWingateMode('6s'));
+
       function syncWingate() {
         const numOrNull = (id) => {
           const v = parseFloat($(id).value);
           return Number.isNaN(v) ? null : v;
         };
         state.wingate = {
+          mode: state.wingate.mode || '30s',
           aPeak: numOrNull('winAPeak'),
           aWkg: numOrNull('winAWkg'),
           aMean: numOrNull('winAMean'),
@@ -2300,6 +2334,7 @@
 
       function renderWingate() {
         const w = state.wingate;
+        const is6s = w.mode === '6s';
         const c = themeColors();
         const hasA = w.aPeak !== null || w.aWkg !== null;
         const hasB = w.bPeak !== null || w.bWkg !== null;
@@ -2348,7 +2383,7 @@
         const W = 520, H = 275;
         let barSvg = '';
         if (!hasA && !hasB) {
-          barSvg = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${c.muted}" font-size="13.5">Enter Volunteer A &amp; B Wattbike Wingate results above.</text>`;
+          barSvg = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${c.muted}" font-size="13.5">Enter Volunteer A &amp; B Wattbike ${is6s ? '6s Peak Power' : '30s Wingate'} results above.</text>`;
         } else {
           const maxW = Math.max(1000, (w.aPeak || 0) * 1.15, (w.bPeak || 0) * 1.15);
           const maxRel = Math.max(15, (w.aWkg || 0) * 1.18, (w.bWkg || 0) * 1.18);
@@ -2376,23 +2411,31 @@
         }
         $('wingateBarSvg').innerHTML = barSvg;
 
-        // 30-second Wingate Power Decay Curve
+        // Power Profile Curve (30-second Wingate OR 6-second Peak Power)
         const pad = { top: 26, right: 20, bottom: 40, left: 52 };
         const pW = W - pad.left - pad.right;
         const pH = H - pad.top - pad.bottom;
         let curveSvg = '';
         if (!w.aPeak && !w.bPeak) {
-          curveSvg = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${c.muted}" font-size="13.5">30-second ATP–PCr → Anaerobic Glycolysis curve appears when Peak Power is entered.</text>`;
+          curveSvg = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${c.muted}" font-size="13.5">${is6s ? '6-second pure ATP–PCr explosive power curve appears when Peak Power is entered.' : '30-second ATP–PCr → Anaerobic Glycolysis curve appears when Peak Power is entered.'}</text>`;
         } else {
           const maxP = Math.max(1000, Math.ceil(Math.max(w.aPeak || 0, w.bPeak || 0) / 100) * 100 + 100);
-          const xS = (t) => pad.left + (t / 30) * pW;
+          const dur = is6s ? 6 : 30;
+          const xS = (t) => pad.left + (t / dur) * pW;
           const yS = (p) => pad.top + pH - (p / maxP) * pH;
 
           // Energy system zones
-          curveSvg += `<rect x="${xS(0)}" y="${pad.top}" width="${xS(10) - xS(0)}" height="${pH}" fill="${c.accent}" fill-opacity="0.08" />`;
-          curveSvg += `<rect x="${xS(10)}" y="${pad.top}" width="${xS(30) - xS(10)}" height="${pH}" fill="${c.rose}" fill-opacity="0.06" />`;
-          curveSvg += `<text x="${xS(5)}" y="${pad.top + 14}" text-anchor="middle" fill="${c.accent}" font-size="9.5" font-weight="700">ATP–PCr (0–10s)</text>`;
-          curveSvg += `<text x="${xS(20)}" y="${pad.top + 14}" text-anchor="middle" fill="${c.rose}" font-size="9.5" font-weight="700">Anaerobic Glycolysis (10–30s)</text>`;
+          if (is6s) {
+            curveSvg += `<rect x="${xS(0)}" y="${pad.top}" width="${xS(2) - xS(0)}" height="${pH}" fill="${c.purple}" fill-opacity="0.08" />`;
+            curveSvg += `<rect x="${xS(2)}" y="${pad.top}" width="${xS(6) - xS(2)}" height="${pH}" fill="${c.accent}" fill-opacity="0.10" />`;
+            curveSvg += `<text x="${xS(1)}" y="${pad.top + 14}" text-anchor="middle" fill="${c.purple}" font-size="9.2" font-weight="700">Acceleration (0–2s)</text>`;
+            curveSvg += `<text x="${xS(4)}" y="${pad.top + 14}" text-anchor="middle" fill="${c.accent}" font-size="9.5" font-weight="700">Peak ATP–PCr Alactic Output (2–6s)</text>`;
+          } else {
+            curveSvg += `<rect x="${xS(0)}" y="${pad.top}" width="${xS(10) - xS(0)}" height="${pH}" fill="${c.accent}" fill-opacity="0.08" />`;
+            curveSvg += `<rect x="${xS(10)}" y="${pad.top}" width="${xS(30) - xS(10)}" height="${pH}" fill="${c.rose}" fill-opacity="0.06" />`;
+            curveSvg += `<text x="${xS(5)}" y="${pad.top + 14}" text-anchor="middle" fill="${c.accent}" font-size="9.5" font-weight="700">ATP–PCr (0–10s)</text>`;
+            curveSvg += `<text x="${xS(20)}" y="${pad.top + 14}" text-anchor="middle" fill="${c.rose}" font-size="9.5" font-weight="700">Anaerobic Glycolysis (10–30s)</text>`;
+          }
 
           for (let i = 0; i <= 4; i++) {
             const val = (maxP / 4) * i;
@@ -2400,27 +2443,51 @@
             curveSvg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${c.grid}" stroke-width="1" />`;
             curveSvg += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="${c.muted}" font-size="10">${Math.round(val)}W</text>`;
           }
-          [0, 5, 10, 15, 20, 25, 30].forEach((t) => {
+          const ticks = is6s ? [0, 1, 2, 3, 4, 5, 6] : [0, 5, 10, 15, 20, 25, 30];
+          ticks.forEach((t) => {
             curveSvg += `<text x="${xS(t)}" y="${H - pad.bottom + 16}" text-anchor="middle" fill="${c.muted}" font-size="10">${t}s</text>`;
           });
-          curveSvg += `<text x="${pad.left + pW / 2}" y="${H - 6}" text-anchor="middle" fill="${c.muted}" font-size="10.5" font-weight="700">30-Second All-Out Wingate Sprint</text>`;
+          curveSvg += `<text x="${pad.left + pW / 2}" y="${H - 6}" text-anchor="middle" fill="${c.muted}" font-size="10.5" font-weight="700">${is6s ? '6-Second All-Out Wattbike Peak Power Sprint' : '30-Second All-Out Wingate Sprint'}</text>`;
 
           const plotRider = (peak, mean, color, name) => {
             if (!peak) return '';
-            const endP = mean ? Math.max(peak * 0.35, 2 * mean - peak) : peak * 0.56;
             const pts = [];
-            for (let t = 0; t <= 30; t++) {
-              let p;
-              if (t <= 4) {
-                p = peak * (0.65 + 0.35 * Math.sin((t / 4) * (Math.PI / 2)));
-              } else {
-                const frac = (t - 4) / 26;
-                p = endP + (peak - endP) * Math.exp(-2.1 * frac);
+            let endP;
+            if (is6s) {
+              // Rapid spin-up to peak at ~3.0s, sustained near-peak alactic output to 6.0s
+              const targetEnd = (mean && mean > peak * 0.6 && mean <= peak)
+                ? Math.max(peak * 0.78, Math.min(peak * 0.96, mean * 1.02))
+                : peak * 0.90;
+              endP = targetEnd;
+              for (let s = 0; s <= 30; s++) {
+                const t = (s / 30) * 6;
+                let p;
+                if (t <= 3.0) {
+                  p = peak * (0.28 + 0.72 * Math.sin((t / 3.0) * (Math.PI / 2)));
+                } else {
+                  const frac = (t - 3.0) / 3.0;
+                  p = peak - (peak - targetEnd) * Math.pow(frac, 1.35);
+                }
+                pts.push(`${xS(t).toFixed(1)},${yS(p).toFixed(1)}`);
               }
-              pts.push(`${xS(t).toFixed(1)},${yS(p).toFixed(1)}`);
+              return `<polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" />`
+                + `<circle cx="${xS(3.0).toFixed(1)}" cy="${yS(peak).toFixed(1)}" r="4" fill="${color}" />`
+                + `<text x="${xS(5.9).toFixed(1)}" y="${(yS(endP) - 7).toFixed(1)}" text-anchor="end" fill="${color}" font-size="10.5" font-weight="800">${name}</text>`;
+            } else {
+              endP = mean ? Math.max(peak * 0.35, Math.min(peak * 0.85, 2 * mean - peak)) : peak * 0.56;
+              for (let t = 0; t <= 30; t++) {
+                let p;
+                if (t <= 4) {
+                  p = peak * (0.65 + 0.35 * Math.sin((t / 4) * (Math.PI / 2)));
+                } else {
+                  const frac = (t - 4) / 26;
+                  p = endP + (peak - endP) * Math.exp(-2.1 * frac);
+                }
+                pts.push(`${xS(t).toFixed(1)},${yS(p).toFixed(1)}`);
+              }
+              return `<polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" />`
+                + `<text x="${xS(29.5).toFixed(1)}" y="${(yS(endP) - 6).toFixed(1)}" text-anchor="end" fill="${color}" font-size="10.5" font-weight="800">${name}</text>`;
             }
-            return `<polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" />`
-              + `<text x="${xS(29.5)}" y="${yS(endP) - 6}" text-anchor="end" fill="${color}" font-size="10.5" font-weight="800">${name}</text>`;
           };
           curveSvg += plotRider(w.aPeak, w.aMean, c.accent, 'Vol A');
           curveSvg += plotRider(w.bPeak, w.bMean, c.amber, 'Vol B');
@@ -2462,6 +2529,8 @@
         }
 
         const w = state.wingate;
+        const is6s = w.mode === '6s';
+        $('wrapWingateTitle').textContent = is6s ? '6-Second Peak Power Showdown' : '30-Second Wingate Showdown';
         if (w.aPeak || w.bPeak || w.aWkg || w.bWkg) {
           const bestW = Math.max(w.aPeak || 0, w.bPeak || 0);
           const bestRel = Math.max(w.aWkg || 0, w.bWkg || 0);
@@ -2526,6 +2595,8 @@
         const peakVo2 = state.vo2.length ? Math.max(...state.vo2.map((d) => d.vo2)) : null;
         const maxHr = state.vo2.length ? Math.max(...state.vo2.map((d) => d.hr)) : null;
         const w = state.wingate;
+        const is6s = w.mode === '6s';
+        const winTestLabel = is6s ? '6-Second Peak Power' : '30-Second Wingate';
         const topW = Math.max(w.aPeak || 0, w.bPeak || 0);
         const topRel = Math.max(w.aWkg || 0, w.bWkg || 0);
 
@@ -2565,9 +2636,9 @@
               <div class="rk-sub">${peakVo2 !== null ? 'ml/kg/min (Max HR ' + Math.round(maxHr) + ')' : 'Online gas analysis'}</div>
             </div>
             <div class="report-kpi">
-              <div class="rk-lbl">Top Wingate Power</div>
+              <div class="rk-lbl">Top Wattbike Power</div>
               <div class="rk-val">${topW ? Math.round(topW) + ' W' : '—'}</div>
-              <div class="rk-sub">${topRel ? 'Best relative: ' + topRel.toFixed(1) + ' W/kg' : 'Wattbike 30s sprint'}</div>
+              <div class="rk-sub">${topRel ? 'Best relative: ' + topRel.toFixed(1) + ' W/kg' : (is6s ? 'Wattbike 6s power test' : 'Wattbike 30s sprint')}</div>
             </div>
           </div>
 
@@ -2594,13 +2665,15 @@
               <div><strong>BodPod</strong> uses Boyle's Law (<code>P₁V₁ = P₂V₂</code>) to measure whole-body density; <strong>4-Site Skinfold Calipers</strong> (Durnin &amp; Womersley, 1974) estimate density from subcutaneous fatfolds — both far more valid than BMI for athletes.</div>
             </div>
             <div class="report-st-box" style="grid-column: span 2; border-left-color:#d97706;">
-              <div style="font-weight:800; margin-bottom:3px;">5. Wattbike 30-Second Wingate Showdown</div>
+              <div style="font-weight:800; margin-bottom:3px;">5. Wattbike ${winTestLabel} Showdown</div>
               <div>${(w.aPeak || w.bPeak)
                 ? [
                     w.aPeak || w.aWkg ? `<strong>Volunteer A:</strong> ${w.aPeak ? Math.round(w.aPeak) + ' W' : '—'} peak (${w.aWkg ? w.aWkg.toFixed(1) + ' W/kg' : '—'})` : '',
                     w.bPeak || w.bWkg ? `<strong>Volunteer B:</strong> ${w.bPeak ? Math.round(w.bPeak) + ' W' : '—'} peak (${w.bWkg ? w.bWkg.toFixed(1) + ' W/kg' : '—'})` : ''
                   ].filter(Boolean).join(' &nbsp;•&nbsp; ')
-                : 'Tests maximal anaerobic power (ATP–PCr in 0–10 s) and anaerobic capacity/fatigue (Glycolysis in 10–30 s).'}</div>
+                : (is6s
+                    ? 'Isolates maximal alactic explosive power (ATP–PCr system &amp; Type IIx fast-twitch recruitment) before lactic acid accumulates.'
+                    : 'Tests maximal anaerobic power (ATP–PCr in 0–10 s) and anaerobic capacity/fatigue (Glycolysis in 10–30 s).')}</div>
             </div>
           </div>
 
@@ -2608,7 +2681,7 @@
             <div style="font-weight:800; color:#0369a1;">Follow-Up Classroom Discussion Questions (GCSE / BTEC / A-Level)</div>
             <ol>
               <li>Why might two students have very different FVC values in litres yet almost identical <code>FEV₁/FVC</code> percentages?</li>
-              <li>Why does a high-level track sprinter care about both <strong>Peak Power (W)</strong> and <strong>Power-to-Weight (W/kg)</strong> during a 30-second Wingate test?</li>
+              <li>Why does an explosive athlete care about both <strong>Peak Power (W)</strong> and <strong>Power-to-Weight (W/kg)</strong> — and how do the energy systems differ between a <strong>6-second peak power</strong> sprint and a <strong>30-second Wingate</strong>?</li>
               <li>Compare <strong>BodPod</strong>, <strong>Skinfold Calipers</strong>, and <strong>BMI</strong> in terms of validity, tester reliability, cost, and portability — which would you choose for a school sports team vs. an Olympic lab?</li>
             </ol>
           </div>
@@ -2659,7 +2732,7 @@
           `3. Treadmill VO2 Max (${state.vo2.length} stages)`,
           `   - Peak VO2: ${peakVo2} ml/kg/min`,
           '',
-          `4. Wattbike 30s Wingate Showdown`,
+          `4. Wattbike ${w.mode === '6s' ? '6s Peak Power' : '30s Wingate'} Showdown`,
           `   - Volunteer A: ${w.aPeak ? Math.round(w.aPeak) + ' W' : 'N/A'} | ${w.aWkg ? w.aWkg.toFixed(1) + ' W/kg' : 'N/A'}`,
           `   - Volunteer B: ${w.bPeak ? Math.round(w.bPeak) + ' W' : 'N/A'} | ${w.bWkg ? w.bWkg.toFixed(1) + ' W/kg' : 'N/A'}`,
           ''
@@ -2678,7 +2751,7 @@
         state.selectedSpiroIdx = -1;
         state.bp = { sys: 116, dia: 74, hr: 68 };
         state.vo2 = [];
-        state.wingate = { aPeak: null, aWkg: null, aMean: null, bPeak: null, bWkg: null, bMean: null };
+        state.wingate = { mode: state.wingate.mode || '30s', aPeak: null, aWkg: null, aMean: null, bPeak: null, bWkg: null, bMean: null };
         $('spiroForm').reset();
         $('vo2Form').reset();
         $('bpSys').value = 116; $('bpDia').value = 74; $('bpHr').value = 68; $('bpPreset').value = 'custom';
@@ -2715,9 +2788,15 @@
           { stage: '14 + 5%', vo2: 57.6, hr: 198, rer: 1.18, rpe: 20 }
         ];
 
-        state.wingate = { aPeak: 965, aWkg: 12.6, aMean: 610, bPeak: 870, bWkg: 13.8, bMean: 580 };
-        $('winAPeak').value = 965; $('winAWkg').value = 12.6; $('winAMean').value = 610;
-        $('winBPeak').value = 870; $('winBWkg').value = 13.8; $('winBMean').value = 580;
+        const curWinMode = state.wingate.mode || '30s';
+        const is6s = curWinMode === '6s';
+        state.wingate = {
+          mode: curWinMode,
+          aPeak: 965, aWkg: 12.6, aMean: is6s ? 855 : 610,
+          bPeak: 870, bWkg: 13.8, bMean: is6s ? 780 : 580
+        };
+        $('winAPeak').value = 965; $('winAWkg').value = 12.6; $('winAMean').value = state.wingate.aMean;
+        $('winBPeak').value = 870; $('winBWkg').value = 13.8; $('winBMean').value = state.wingate.bMean;
 
         renderAll();
       });

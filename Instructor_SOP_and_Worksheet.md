@@ -105,10 +105,10 @@
 - **Equipment:** COSMED BodPod & Harpenden / ISAK Skinfold Calipers *(Concept Demos — Zero Pupil Body Composition Projected)*
 - **Action:** Walk students around the BodPod chamber and explain the tight clothing/swim-cap calibration principle, then demonstrate standard 4-site skinfold caliper technique (**Biceps, Triceps, Subscapular, Suprailiac** — pinching a double layer of skin + subcutaneous fat without muscle). Use Tab 4's two interactive demo modes (**BodPod** and **Skinfold Calipers — Durnin & Womersley, 1974**) with *reference athlete simulations* to compare **BodPod vs. Skinfold Calipers vs. BMI** on validity, tester reliability, cost, and portability.
 
-### Station 5 — Wattbike 30-Second Wingate Finale *(Visualiser: Tab 5)*
+### Station 5 — Wattbike Anaerobic Finale: 30s Wingate or 6s Peak Power *(Visualiser: Tab 5)*
 - **Equipment:** 2 × Wattbikes (2 Volunteers)
-- **Action:** Adjust saddle/handlebar heights and run a warm-up before a 30-second all-out Wingate sprint on both Wattbikes. Enter Volunteer A & B **Peak Power (`W`)**, **Power-to-Weight (`W/kg`)**, and optional **Mean 30 s Power (`W`)** into Tab 5.
-- **Talking Point:** *"Seconds 0–10 rely on the explosive ATP–PCr system for Peak Power; seconds 10–30 shift to Anaerobic Glycolysis as fatigue sets in. Compare raw Watts vs. W/kg — why can a lighter athlete with lower peak Watts still win Power-to-Weight?"*
+- **Action:** Toggle Tab 5 between **30s Wingate** and **6s Peak Power** to match the chosen visit protocol. Adjust saddle/handlebar heights and run a warm-up before the all-out sprint on both Wattbikes. Enter Volunteer A & B **Peak Power (`W`)**, **Power-to-Weight (`W/kg`)**, and optional **Mean Power (`W`)** into Tab 5.
+- **Talking Point:** *"In a **6-second Peak Power** test, we isolate the pure **ATP–PCr alactic system** and fast-twitch neuromuscular explosiveness before lactic acid builds up. In a **30-second Wingate**, seconds 0–10 rely on ATP–PCr for Peak Power while seconds 10–30 shift to **Anaerobic Glycolysis** as fatigue sets in. Compare raw Watts vs. W/kg — why can a lighter athlete with lower peak Watts still win Power-to-Weight?"*
 
 ### Wrap-Up & School Takeaway Report *(Visualiser: Tab 6)*
 - **Action:** Review Class Wrap-Up highlights, export the 1-page **School Takeaway Report** (PDF or `.html`) for the teacher, save **Raw Stats (.txt)**, collect 60-second anonymous feedback, and click **Wipe Session Memory**.
@@ -135,9 +135,9 @@
 4. **Station 4 — Body Composition Demos (BodPod & 4-Site Skinfold Calipers):**  
    - Explain how the **BodPod** (Boyle's Law) and **4-Site Skinfold Calipers** (Biceps, Triceps, Subscapular, Suprailiac) estimate body fat %, and give one advantage and one limitation of each compared with BMI:  
      \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-5. **Station 5 — Wattbike 30 s Wingate Showdown:**  
-   - Vol A: \_\_\_\_\_\_ W (\_\_\_\_\_\_ W/kg) &nbsp;|&nbsp; Vol B: \_\_\_\_\_\_ W (\_\_\_\_\_\_ W/kg)  
-   - Which energy system dominates seconds **0–10 s**, and which takes over from **10–30 s**?  
+5. **Station 5 — Wattbike Anaerobic Showdown (30 s Wingate / 6 s Peak Power):**  
+   - Protocol Used: **( 30 s Wingate / 6 s Peak Power )** &nbsp;|&nbsp; Vol A: \_\_\_\_\_\_ W (\_\_\_\_\_\_ W/kg) &nbsp;|&nbsp; Vol B: \_\_\_\_\_\_ W (\_\_\_\_\_\_ W/kg)  
+   - Which energy system dominates a **6-second peak power** sprint, and what extra energy system takes over from **10–30 s** in a full Wingate?  
      \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
 ---
