@@ -1141,7 +1141,7 @@
         <div class="kpi-card">
           <div class="kpi-label">Class Mean Height</div>
           <div id="cmjMeanHeight" class="kpi-value text-green">—</div>
-          <div class="kpi-sub">Average vertical jump</div>
+          <div id="cmjMeanMethodSub" class="kpi-sub">Method: Flight Time (h = ⅛gt²)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Highest Jump</div>
@@ -1177,7 +1177,7 @@
                 <tr>
                   <th>ID</th>
                   <th>Flight Time</th>
-                  <th>Calc. Height</th>
+                  <th id="cmjHeightColHeader">Height (Flight)</th>
                   <th>Peak Force</th>
                   <th id="cmjMassColHeader">Relative Force</th>
                   <th></th>
@@ -1201,8 +1201,8 @@
             <svg id="cmjPhysicsSvg" viewBox="0 0 420 275" width="100%" height="275" style="display:none;" role="img" aria-label="Gravity vs takeoff force vector diagram"></svg>
           </div>
           <div id="cmjCurveMetrics" class="live-calc-banner" style="margin-top:10px; font-size:0.8rem;"></div>
-          <div class="talking-point">
-            <strong>Physics Check:</strong> Standing still, gravity pulls you down with Force = <code>Mass × 9.81</code>. To overcome <strong>inertia</strong> and leave the Kistler plate, your muscles must push harder than body weight. Jump height is calculated from the curve via <code>h = ⅛ g t²</code> (or Impulse–Momentum <code>∫(F − BW)dt</code>)!
+          <div id="cmjTalkingPoint" class="talking-point">
+            <strong>Physics Check (Flight Time):</strong> Standing still, gravity pulls you down with Force = <code>Mass × 9.81</code>. From takeoff (<code>t₁</code>) to landing (<code>t₂</code>), vertical force drops to <code>0 N</code>, and jump height is calculated via <code>h = ⅛ g t²</code>.
           </div>
         </div>
       </div>
@@ -1813,13 +1813,14 @@
       $('demoBtn').addEventListener('click', () => {
         const makeDemo = (id, label, flightTimeS, forceN, massKg) => {
           const hFt = ((G * flightTimeS * flightTimeS) / 8) * 100;
+          const hImp = hFt * 0.96;
           return {
             id,
             label,
             flightTimeS,
-            heightCm: hFt,
+            heightCm: state.cmjHeightMethod === 'impulse' ? hImp : hFt,
             heightFlightCm: hFt,
-            heightImpulseCm: hFt * 0.97,
+            heightImpulseCm: hImp,
             forceN,
             massKg,
             curve: null
@@ -1868,8 +1869,15 @@
         const dt = 0.005; // 200 Hz display resolution
         const pts = [];
         const tOnset = 0.65;
-        const tUnweightEnd = 1.00;
-        const tTakeoff = 1.38;
+        const unweightDur = 0.30;
+        const dipFrac = 0.52;
+        const tUnweightEnd = tOnset + unweightDur;
+        // Match synthetic propulsion duration so integrated Net Impulse aligns closely (~96%) with flight height
+        const targetNetJ = massKg * (0.98 * (G * flightTimeS) / 2);
+        const negJ = -(2 / Math.PI) * dipFrac * unweightDur * bw;
+        const posJPerSec = Math.max(200, (2 / Math.PI) * (0.72 * (peakForceN - bw) + 0.28 * peakForceN) - 0.28 * bw);
+        const propDur = Math.max(0.28, Math.min(0.62, (targetNetJ - negJ) / posJPerSec));
+        const tTakeoff = tUnweightEnd + propDur;
         const tLanding = tTakeoff + flightTimeS;
         const tEnd = tLanding + 0.65;
 
@@ -1879,7 +1887,7 @@
             f = bw + Math.sin(t * 28) * 4;
           } else if (t < tUnweightEnd) {
             const u = (t - tOnset) / (tUnweightEnd - tOnset);
-            f = bw - Math.sin(u * Math.PI) * (bw * 0.58);
+            f = bw - Math.sin(u * Math.PI) * (bw * dipFrac);
           } else if (t < tTakeoff) {
             const u = (t - tUnweightEnd) / (tTakeoff - tUnweightEnd);
             if (u < 0.72) {
@@ -1906,7 +1914,7 @@
           takeoffT: tTakeoff,
           landingT: tLanding,
           peakForceN,
-          peakT: tUnweightEnd + (tTakeoff - tUnweightEnd) * 0.68,
+          peakT: tUnweightEnd + propDur * 0.68,
           isSynthetic: true
         };
       }
@@ -2176,7 +2184,9 @@
           }
         });
         if (state.cmjPendingAnalysis) updatePendingFileBanner();
+        updateCmjLivePreview();
         renderCMJ();
+        renderWrapUp();
       });
 
       // File Dropzone handlers
@@ -2220,7 +2230,7 @@
           const hz = Math.max(50, parseFloat($('cmjSampleRate').value) || 1000);
           state.cmjPendingAnalysis = analyseKistlerCurve(state.cmjPendingFile.parsed, colIdx, hz);
           updatePendingFileBanner();
-          drawCMJCurve(state.cmjPendingAnalysis.curve, `Preview (${state.cmjPendingFile.name})`);
+          drawCMJCurve(state.cmjPendingAnalysis.curve, `Preview (${state.cmjPendingFile.name})`, state.cmjPendingAnalysis.heightImpulseCm);
         } catch (err) {
           $('cmjFileStatus').innerHTML = `<span class="text-rose">${escapeHtml(err.message)}</span>`;
           state.cmjPendingAnalysis = null;
@@ -2230,14 +2240,22 @@
       function updatePendingFileBanner() {
         const a = state.cmjPendingAnalysis;
         if (!a) return;
+        const isImp = state.cmjHeightMethod === 'impulse' && a.heightImpulseCm != null;
         const massPart = a.massKg
           ? (state.shieldMass ? `BW: ${Math.round(a.bwN)} N (Mass shielded)` : `Mass: ${a.massKg.toFixed(1)} kg`)
           : '';
-        const impPart = a.heightImpulseCm != null ? ` | Impulse Height: <strong>${a.heightImpulseCm.toFixed(1)} cm</strong>` : '';
+        const flightStr = isImp
+          ? `Flight Height <span>${a.heightFlightCm.toFixed(1)} cm</span>`
+          : `Flight Height <strong class="text-green">${a.heightFlightCm.toFixed(1)} cm [Active]</strong>`;
+        const impPart = a.heightImpulseCm != null
+          ? (isImp
+              ? ` | Impulse Height: <strong class="text-purple">${a.heightImpulseCm.toFixed(1)} cm [Active]</strong>`
+              : ` | Impulse Height: <span>${a.heightImpulseCm.toFixed(1)} cm</span>`)
+          : '';
         $('cmjFileStatus').innerHTML = `
           <span class="text-green">Curve Ready:</span>
           Flight Time <strong>${a.flightTimeS.toFixed(3)} s</strong> →
-          Flight Height <strong class="text-accent">${a.heightFlightCm.toFixed(1)} cm</strong>${impPart} |
+          ${flightStr}${impPart} |
           Peak Force <strong>${Math.round(a.peakForceN)} N</strong> ${massPart ? '| ' + massPart : ''}
         `;
       }
@@ -2309,9 +2327,12 @@
       function updateCmjLivePreview() {
         const { flightTimeS, massKg } = getFormFlightAndMass();
         const hint = $('cmjWorksheetHint');
+        const impNote = state.cmjHeightMethod === 'impulse'
+          ? ' <span class="text-purple" style="font-weight:700;">(Impulse–Momentum integrates dropped Kistler .txt/.csv curves; manual time uses Flight Time)</span>'
+          : '';
         if (flightTimeS && flightTimeS > 0.05 && flightTimeS < 1.8) {
           const hCm = calcHeightFromFlight(flightTimeS);
-          $('cmjLiveCalcText').innerHTML = `Flight Time: <strong>${flightTimeS.toFixed(3)} s</strong> → Calculated Jump Height (<code>h = ⅛gt²</code>): <strong class="text-green">${hCm.toFixed(1)} cm</strong>`;
+          $('cmjLiveCalcText').innerHTML = `Flight Time: <strong>${flightTimeS.toFixed(3)} s</strong> → Calculated Jump Height (<code>h = ⅛gt²</code>): <strong class="text-green">${hCm.toFixed(1)} cm</strong>${impNote}`;
           if (massKg && !state.shieldMass) {
             hint.style.display = 'inline-block';
             hint.textContent = `Mass: ${massKg.toFixed(1)} kg (Gravity: ${(massKg * G).toFixed(0)} N)`;
@@ -2322,9 +2343,9 @@
             hint.style.display = 'none';
           }
         } else {
-          $('cmjLiveCalcText').innerHTML = state.cmjInputMode === 'cursors'
+          $('cmjLiveCalcText').innerHTML = (state.cmjInputMode === 'cursors'
             ? 'Read Takeoff (<code>t₁</code>) and Landing (<code>t₂</code>) off the Kistler Fz curve to calculate Jump Height automatically.'
-            : 'Enter Flight Time (<code>Δt</code> in seconds, e.g. <code>0.54</code>, or milliseconds, e.g. <code>540</code>) to calculate Jump Height automatically.';
+            : 'Enter Flight Time (<code>Δt</code> in seconds, e.g. <code>0.54</code>, or milliseconds, e.g. <code>540</code>) to calculate Jump Height automatically.') + impNote;
           hint.style.display = 'none';
         }
       }
@@ -2382,7 +2403,13 @@
 
       function renderCMJ() {
         const list = state.cmj;
+        const isImp = state.cmjHeightMethod === 'impulse';
         $('cmjCount').textContent = list.length;
+        $('cmjMeanMethodSub').textContent = isImp ? 'Method: Impulse–Momentum (∫F dt)' : 'Method: Flight Time (h = ⅛gt²)';
+        $('cmjHeightColHeader').textContent = isImp ? 'Height (Impulse)' : 'Height (Flight)';
+        $('cmjTalkingPoint').innerHTML = isImp
+          ? '<strong>Physics Check (Impulse–Momentum):</strong> Integrating Net Force above &amp; below Body Weight from onset to takeoff gives Net Impulse <code>J = ∫(F − BW) dt</code>. Dividing by body mass gives takeoff velocity <code>v = J ÷ m</code>, and jump height <code>h = v² ÷ (2g)</code> — avoiding landing-technique errors!'
+          : '<strong>Physics Check (Flight Time):</strong> Standing still, gravity pulls you down with Force = <code>Mass × 9.81</code>. From takeoff (<code>t₁</code>) to landing (<code>t₂</code>), vertical force drops to <code>0 N</code>, and jump height is calculated via <code>h = ⅛ g t²</code> (switch Height Method above to compare with Impulse–Momentum!).';
 
         if (list.length === 0) {
           $('cmjMeanHeight').textContent = '—';
@@ -2399,7 +2426,7 @@
 
           $('cmjMeanHeight').textContent = `${meanH.toFixed(1)} cm`;
           $('cmjMaxHeight').textContent = `${bestH.heightCm.toFixed(1)} cm`;
-          $('cmjMaxHeightWho').textContent = `${bestH.label} (${bestH.flightTimeS.toFixed(3)} s)`;
+          $('cmjMaxHeightWho').textContent = `${bestH.label} (${isImp && bestH.heightImpulseCm != null ? 'Impulse' : bestH.flightTimeS.toFixed(3) + ' s'})`;
           $('cmjMaxForce').textContent = `${Math.round(bestF.forceN).toLocaleString()} N`;
 
           if (withMass.length > 0) {
@@ -2417,10 +2444,15 @@
                   ? `${(d.forceN / (d.massKg * G)).toFixed(2)}× BW`
                   : `${d.massKg.toFixed(1)} kg (${(d.forceN / (d.massKg * G)).toFixed(2)}× BW)`)
               : '—';
+            const heightBadge = isImp
+              ? (d.heightImpulseCm != null
+                  ? ` <span style="font-size:0.7rem; color:var(--purple); font-weight:700;">(∫Fdt)</span>`
+                  : ` <span style="font-size:0.7rem; color:var(--text-muted);" title="Manual entry without raw curve — using Flight Time">(FT)</span>`)
+              : '';
             return `<tr>
               <td><strong>${escapeHtml(d.label)}</strong></td>
               <td>${d.flightTimeS.toFixed(3)} s</td>
-              <td><strong>${d.heightCm.toFixed(1)} cm</strong></td>
+              <td><strong>${d.heightCm.toFixed(1)} cm</strong>${heightBadge}</td>
               <td>${Math.round(d.forceN).toLocaleString()} N</td>
               <td>${bwText}</td>
               <td style="text-align:right;"><button type="button" data-del-cmj="${d.id}" style="padding:3px 8px; font-size:0.74rem;">Remove</button></td>
@@ -2439,20 +2471,41 @@
         drawCMJChart();
         drawCMJPhysics();
         if (state.cmjPendingAnalysis) {
-          drawCMJCurve(state.cmjPendingAnalysis.curve, `Preview (${state.cmjPendingFile?.name || 'Kistler Curve'})`);
+          drawCMJCurve(state.cmjPendingAnalysis.curve, `Preview (${state.cmjPendingFile?.name || 'Kistler Curve'})`, state.cmjPendingAnalysis.heightImpulseCm);
         } else {
           const latest = list[list.length - 1];
           const curve = latest?.curve || buildSyntheticKistlerCurve(latest?.massKg || 62, latest?.forceN || 1620, latest?.flightTimeS || 0.55);
-          drawCMJCurve(curve, latest ? latest.label : 'Example Kistler CMJ Curve');
+          drawCMJCurve(curve, latest ? latest.label : 'Example Kistler CMJ Curve', latest ? latest.heightImpulseCm : null);
         }
       }
 
-      function drawCMJCurve(curve, title) {
+      function computeCurveImpulse(curve) {
+        const pts = curve.points;
+        const bw = curve.bwN;
+        const massKg = bw / G;
+        let netJ = 0, posJ = 0, negJ = 0;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const t0 = pts[i].t, t1 = pts[i + 1].t;
+          if (t1 <= curve.onsetT || t0 >= curve.takeoffT) continue;
+          const dt = t1 - t0;
+          const fNet = 0.5 * (pts[i].f + pts[i + 1].f) - bw;
+          const j = fNet * dt;
+          netJ += j;
+          if (j >= 0) posJ += j; else negJ += j;
+        }
+        const vTakeoff = massKg > 0 ? netJ / massKg : 0;
+        const hImpCm = vTakeoff > 0.2 ? ((vTakeoff * vTakeoff) / (2 * G)) * 100 : null;
+        return { netJ, posJ, negJ, vTakeoff, hImpCm };
+      }
+
+      function drawCMJCurve(curve, title, overrideImpCm) {
         const svg = $('cmjCurveSvg');
         const isLight = document.body.classList.contains('light');
+        const isImp = state.cmjHeightMethod === 'impulse';
         const textCol = isLight ? '#0f172a' : '#f1f5f9';
         const mutedCol = isLight ? '#64748b' : '#94a3b8';
         const gridCol = isLight ? '#e2e8f0' : '#253554';
+        const purpleCol = isLight ? '#7c3aed' : '#a78bfa';
 
         const W = 460, H = 275;
         const pad = { top: 30, right: 16, bottom: 38, left: 48 };
@@ -2467,7 +2520,8 @@
         const xS = (t) => pad.left + ((t - minT) / Math.max(0.01, maxT - minT)) * plotW;
         const yS = (f) => pad.top + plotH - (Math.max(0, f) / maxF) * plotH;
 
-        let html = `<text x="${pad.left}" y="18" fill="${mutedCol}" font-size="11" font-weight="700">${escapeHtml(title.toUpperCase())}${curve.isSynthetic ? ' (MODELLED)' : ' (LIVE KISTLER DATA)'}</text>`;
+        const modeTag = isImp ? ' • IMPULSE–MOMENTUM' : ' • FLIGHT TIME';
+        let html = `<text x="${pad.left}" y="18" fill="${isImp ? purpleCol : mutedCol}" font-size="10.5" font-weight="800">${escapeHtml(title.toUpperCase())}${curve.isSynthetic ? ' (MODELLED)' : ' (LIVE KISTLER)'}${modeTag}</text>`;
 
         // Grid
         for (let i = 0; i <= 4; i++) {
@@ -2477,18 +2531,51 @@
           html += `<text x="${pad.left - 6}" y="${y + 4}" text-anchor="end" fill="${mutedCol}" font-size="10">${Math.round(f)}</text>`;
         }
 
-        // Shaded Flight Phase (0 N)
+        const xOn = xS(curve.onsetT);
         const xTo = xS(curve.takeoffT);
         const xLa = xS(curve.landingT);
-        html += `<rect x="${xTo}" y="${pad.top}" width="${Math.max(4, xLa - xTo)}" height="${plotH}" fill="rgba(16, 185, 129, 0.16)" />`;
-        html += `<line x1="${xTo}" y1="${pad.top}" x2="${xTo}" y2="${pad.top + plotH}" stroke="#10b981" stroke-dasharray="4 3" stroke-width="1.4" />`;
-        html += `<line x1="${xLa}" y1="${pad.top}" x2="${xLa}" y2="${pad.top + plotH}" stroke="#10b981" stroke-dasharray="4 3" stroke-width="1.4" />`;
-        html += `<text x="${(xTo + xLa) / 2}" y="${pad.top + 16}" text-anchor="middle" fill="#10b981" font-size="10.5" font-weight="800">FLIGHT (0 N)</text>`;
-        html += `<text x="${(xTo + xLa) / 2}" y="${pad.top + 30}" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">Δt = ${(curve.landingT - curve.takeoffT).toFixed(3)} s</text>`;
+        const yBw = yS(curve.bwN);
+
+        const imp = computeCurveImpulse(curve);
+        const ft = curve.landingT - curve.takeoffT;
+        const hFt = calcHeightFromFlight(ft);
+        const dispImpCm = overrideImpCm != null ? overrideImpCm : imp.hImpCm;
+
+        if (isImp) {
+          // Highlight Impulse-Momentum Integration Area (Onset -> Takeoff)
+          const impPts = pts.filter((p) => p.t >= curve.onsetT && p.t <= curve.takeoffT);
+          if (impPts.length > 1) {
+            const posPoly = [
+              `${xS(impPts[0].t).toFixed(1)},${yBw.toFixed(1)}`,
+              ...impPts.map((p) => `${xS(p.t).toFixed(1)},${yS(Math.max(p.f, curve.bwN)).toFixed(1)}`),
+              `${xS(impPts[impPts.length - 1].t).toFixed(1)},${yBw.toFixed(1)}`
+            ].join(' ');
+            const negPoly = [
+              `${xS(impPts[0].t).toFixed(1)},${yBw.toFixed(1)}`,
+              ...impPts.map((p) => `${xS(p.t).toFixed(1)},${yS(Math.min(p.f, curve.bwN)).toFixed(1)}`),
+              `${xS(impPts[impPts.length - 1].t).toFixed(1)},${yBw.toFixed(1)}`
+            ].join(' ');
+            html += `<polygon points="${posPoly}" fill="${purpleCol}" fill-opacity="0.34" />`;
+            html += `<polygon points="${negPoly}" fill="#f43f5e" fill-opacity="0.28" />`;
+          }
+          // Subtle flight outline for context
+          html += `<rect x="${xTo}" y="${pad.top}" width="${Math.max(4, xLa - xTo)}" height="${plotH}" fill="rgba(148, 163, 184, 0.08)" />`;
+          html += `<line x1="${xOn}" y1="${pad.top}" x2="${xOn}" y2="${pad.top + plotH}" stroke="${purpleCol}" stroke-dasharray="4 3" stroke-width="1.5" />`;
+          html += `<line x1="${xTo}" y1="${pad.top}" x2="${xTo}" y2="${pad.top + plotH}" stroke="${purpleCol}" stroke-dasharray="4 3" stroke-width="1.5" />`;
+          html += `<text x="${(xOn + xTo) / 2}" y="${pad.top + 15}" text-anchor="middle" fill="${purpleCol}" font-size="10" font-weight="800">+J PROPULSION</text>`;
+          html += `<text x="${(xOn + xTo) / 2}" y="${pad.top + 28}" text-anchor="middle" fill="${purpleCol}" font-size="9.5" font-weight="700">Net J = ${imp.netJ >= 0 ? '+' : ''}${Math.round(imp.netJ)} N·s</text>`;
+          html += `<text x="${xOn + (xTo - xOn) * 0.28}" y="${Math.min(pad.top + plotH - 6, yBw + 24)}" text-anchor="middle" fill="#f43f5e" font-size="9.2" font-weight="800">−J Unweight</text>`;
+        } else {
+          // Highlight Flight Phase (0 N)
+          html += `<rect x="${xTo}" y="${pad.top}" width="${Math.max(4, xLa - xTo)}" height="${plotH}" fill="rgba(16, 185, 129, 0.18)" />`;
+          html += `<line x1="${xTo}" y1="${pad.top}" x2="${xTo}" y2="${pad.top + plotH}" stroke="#10b981" stroke-dasharray="4 3" stroke-width="1.5" />`;
+          html += `<line x1="${xLa}" y1="${pad.top}" x2="${xLa}" y2="${pad.top + plotH}" stroke="#10b981" stroke-dasharray="4 3" stroke-width="1.5" />`;
+          html += `<text x="${(xTo + xLa) / 2}" y="${pad.top + 16}" text-anchor="middle" fill="#10b981" font-size="10.5" font-weight="800">FLIGHT (0 N)</text>`;
+          html += `<text x="${(xTo + xLa) / 2}" y="${pad.top + 30}" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">Δt = ${ft.toFixed(3)} s</text>`;
+        }
 
         // Quiet Standing Body Weight dashed line
-        const yBw = yS(curve.bwN);
-        html += `<line x1="${pad.left}" y1="${yBw}" x2="${W - pad.right}" y2="${yBw}" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.4" />`;
+        html += `<line x1="${pad.left}" y1="${yBw}" x2="${W - pad.right}" y2="${yBw}" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.5" />`;
         html += `<text x="${pad.left + 4}" y="${yBw - 5}" fill="#f59e0b" font-size="10" font-weight="700">Body Weight (${Math.round(curve.bwN)} N)</text>`;
 
         // Force-Time Polyline
@@ -2502,19 +2589,30 @@
         html += `<text x="${Math.min(W - 64, Math.max(pad.left + 40, xPk))}" y="${Math.max(pad.top + 12, yPk - 8)}" text-anchor="middle" fill="#f43f5e" font-size="10.5" font-weight="800">Peak ${Math.round(curve.peakForceN)} N</text>`;
 
         // Axis Labels
-        html += `<text x="${xTo}" y="${H - 12}" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">t₁ Takeoff</text>`;
-        html += `<text x="${xLa}" y="${H - 12}" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">t₂ Landing</text>`;
+        if (isImp) {
+          html += `<text x="${xOn}" y="${H - 12}" text-anchor="middle" fill="${purpleCol}" font-size="10" font-weight="700">t₀ Onset</text>`;
+          html += `<text x="${xTo}" y="${H - 12}" text-anchor="middle" fill="${purpleCol}" font-size="10" font-weight="700">t₁ Takeoff</text>`;
+        } else {
+          html += `<text x="${xTo}" y="${H - 12}" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">t₁ Takeoff</text>`;
+          html += `<text x="${xLa}" y="${H - 12}" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">t₂ Landing</text>`;
+        }
         html += `<text x="${pad.left}" y="${H - 12}" fill="${mutedCol}" font-size="10">Time (s) →</text>`;
 
         svg.innerHTML = html;
 
-        const ft = curve.landingT - curve.takeoffT;
-        const hFt = calcHeightFromFlight(ft);
-        $('cmjCurveMetrics').innerHTML = `
-          <span><strong>Flight Time:</strong> ${ft.toFixed(3)} s</span>
-          <span><strong>Calc Height (⅛gt²):</strong> <span class="text-green" style="font-weight:800;">${hFt.toFixed(1)} cm</span></span>
-          <span><strong>Takeoff Force:</strong> ${Math.round(curve.peakForceN)} N (${(curve.peakForceN / curve.bwN).toFixed(2)}× BW)</span>
-        `;
+        if (isImp) {
+          const vDisplay = dispImpCm != null ? Math.sqrt((dispImpCm / 100) * 2 * G) : imp.vTakeoff;
+          $('cmjCurveMetrics').innerHTML = `
+            <span><strong>Net Impulse:</strong> <span class="text-purple" style="font-weight:800;">${imp.netJ >= 0 ? '+' : ''}${Math.round(imp.netJ)} N·s</span> (v = ${vDisplay.toFixed(2)} m/s)</span>
+            <span><strong>Impulse Height (v²/2g):</strong> <span class="text-purple" style="font-weight:800;">${dispImpCm != null ? dispImpCm.toFixed(1) + ' cm' : '—'}</span> <span style="color:var(--text-muted);">(vs. Flight: ${hFt.toFixed(1)} cm)</span></span>
+          `;
+        } else {
+          $('cmjCurveMetrics').innerHTML = `
+            <span><strong>Flight Time:</strong> ${ft.toFixed(3)} s</span>
+            <span><strong>Flight Height (⅛gt²):</strong> <span class="text-green" style="font-weight:800;">${hFt.toFixed(1)} cm</span></span>
+            <span><strong>Takeoff Force:</strong> ${Math.round(curve.peakForceN)} N (${(curve.peakForceN / curve.bwN).toFixed(2)}× BW)</span>
+          `;
+        }
       }
 
       function drawCMJChart() {
