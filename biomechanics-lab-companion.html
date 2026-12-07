@@ -1000,7 +1000,7 @@
         <div class="timeline-card" data-jump="balance">
           <div class="timeline-time">Station 2</div>
           <div class="timeline-title">Postural Sway</div>
-          <div class="timeline-desc">Biodex Balance System — Track Centre of Mass over the Base of Support with eyes open vs. closed.</div>
+          <div class="timeline-desc">Biodex Balance System — Track Centre of Mass over the Base of Support on two feet vs. one leg (eyes open).</div>
         </div>
         <div class="timeline-card" data-jump="imtp">
           <div class="timeline-time">Station 3</div>
@@ -1221,11 +1221,11 @@
       <div class="card" style="margin-bottom: 16px;">
         <div class="input-row">
           <div class="field">
-            <label for="balOpen">Eyes Open — Stability Index</label>
+            <label for="balOpen">Two-Foot Stance (Eyes Open) — Stability Index</label>
             <input id="balOpen" type="number" step="0.1" min="0.1" max="100" value="0.9" />
           </div>
           <div class="field">
-            <label for="balClosed">Eyes Closed / Dynamic — Stability Index</label>
+            <label for="balClosed">One-Leg Stance (Eyes Open) — Stability Index</label>
             <input id="balClosed" type="number" step="0.1" min="0.1" max="100" value="3.4" />
           </div>
           <div class="field" style="max-width: 280px;">
@@ -1241,26 +1241,26 @@
 
       <div class="grid-3" style="margin-bottom: 16px;">
         <div class="kpi-card">
-          <div class="kpi-label">Eyes Open</div>
+          <div class="kpi-label">Two-Foot Stance</div>
           <div id="balOpenVal" class="kpi-value text-green">0.9</div>
-          <div class="kpi-sub">Visual + Vestibular + Proprioception</div>
+          <div class="kpi-sub">Wide Base of Support • Eyes Open</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Eyes Closed / Dynamic</div>
+          <div class="kpi-label">One-Leg Stance</div>
           <div id="balClosedVal" class="kpi-value text-rose">3.4</div>
-          <div class="kpi-sub">Visual feedback removed</div>
+          <div class="kpi-sub">Narrow Base of Support • Eyes Open</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Stability Impact</div>
           <div id="balDeltaVal" class="kpi-value text-amber">3.8× Sway</div>
-          <div id="balDeltaSub" class="kpi-sub">Much harder to control Centre of Mass</div>
+          <div id="balDeltaSub" class="kpi-sub">Smaller Base of Support → harder to control CoM</div>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h3>
-            <span>Eyes Open — Base of Support Target</span>
+            <span>Two-Foot Stance — Wide Base of Support</span>
             <span class="pill pill-green">Tight Control</span>
           </h3>
           <div class="svg-stage" style="display:grid; place-items:center; padding:8px;">
@@ -1270,7 +1270,7 @@
         </div>
         <div class="card">
           <h3>
-            <span>Eyes Closed / Dynamic — Base of Support Target</span>
+            <span>One-Leg Stance — Narrow Base of Support</span>
             <span class="pill pill-rose">Reduced Stability</span>
           </h3>
           <div class="svg-stage" style="display:grid; place-items:center; padding:8px;">
@@ -1281,7 +1281,7 @@
       </div>
 
       <div class="talking-point">
-        <strong>Worksheet Link (Station 2):</strong> <strong>Balance</strong> is keeping your Centre of Mass (the moving dot) aligned over your Base of Support. <strong>Stability</strong> is how hard it is to disrupt that balance. Removing vision forces your nervous system to rely only on inner-ear balance and joint/muscle receptors — increasing sway!
+        <strong>Worksheet Link (Station 2):</strong> <strong>Balance</strong> is keeping your Centre of Mass (the moving dot) aligned over your Base of Support. <strong>Stability</strong> depends directly on how wide that Base of Support is — standing on <strong>one leg</strong> (eyes open for safety) halves the Base of Support, forcing ankle &amp; hip stabilisers to work much harder and increasing sway!
       </div>
     </section>
 
@@ -1618,9 +1618,9 @@
         </div>
         <div class="card">
           <span class="pill pill-purple">Station 2 • Biodex Balance</span>
-          <h3 style="margin-top:10px;">Vision &amp; Postural Control</h3>
+          <h3 style="margin-top:10px;">Base of Support &amp; Control</h3>
           <div id="wrapBalance" class="kpi-value text-purple" style="margin:8px 0;">—</div>
-          <p id="wrapBalanceNote" class="kpi-sub" style="font-size:0.9rem;">Eyes open vs. eyes closed stability impact.</p>
+          <p id="wrapBalanceNote" class="kpi-sub" style="font-size:0.9rem;">Two-foot vs. one-leg stance stability impact (eyes open).</p>
         </div>
         <div class="card">
           <span class="pill pill-green">Station 3 • Hawkin IMTP</span>
@@ -3332,11 +3332,11 @@
         const { open, closed, mode } = state.balance;
         if (mode === 'osi') {
           $('wrapBalance').textContent = `${(closed / open).toFixed(1)}× Sway`;
-          $('wrapBalanceNote').textContent = `Eyes Open (${open.toFixed(1)}) → Eyes Closed (${closed.toFixed(1)}) on the Biodex Balance System.`;
+          $('wrapBalanceNote').textContent = `Two-Foot (${open.toFixed(1)}) → One-Leg (${closed.toFixed(1)}) on the Biodex Balance System (eyes open).`;
         } else {
           const drop = ((open - closed) / open) * 100;
           $('wrapBalance').textContent = `-${drop.toFixed(0)}%`;
-          $('wrapBalanceNote').textContent = `Stability dropped from ${open.toFixed(1)} to ${closed.toFixed(1)} without visual feedback.`;
+          $('wrapBalanceNote').textContent = `Stability dropped from ${open.toFixed(1)} (two feet) to ${closed.toFixed(1)} (one leg).`;
         }
 
         // IMTP
@@ -3443,8 +3443,8 @@
 
         const { open, closed, mode } = state.balance;
         const balSummary = mode === 'osi'
-          ? `Eyes Open: <strong>${open.toFixed(1)}</strong> → Eyes Closed: <strong>${closed.toFixed(1)}</strong> (<strong>${(closed / open).toFixed(1)}× more sway</strong> without visual feedback)`
-          : `Eyes Open: <strong>${open.toFixed(1)}</strong> → Eyes Closed: <strong>${closed.toFixed(1)}</strong> (<strong>-${(((open - closed) / open) * 100).toFixed(0)}% stability</strong>)`;
+          ? `Two-Foot Stance: <strong>${open.toFixed(1)}</strong> → One-Leg Stance: <strong>${closed.toFixed(1)}</strong> (<strong>${(closed / open).toFixed(1)}× more sway</strong> on a narrower Base of Support)`
+          : `Two-Foot Stance: <strong>${open.toFixed(1)}</strong> → One-Leg Stance: <strong>${closed.toFixed(1)}</strong> (<strong>-${(((open - closed) / open) * 100).toFixed(0)}% stability</strong>)`;
 
         const topImtp = state.imtp.length ? state.imtp.reduce((a, b) => (b.forceN > a.forceN ? b : a)) : null;
         const imtpEqKg = topImtp ? topImtp.forceN / G : 0;
@@ -3522,7 +3522,7 @@
             </div>
             <div class="report-st-box" style="border-left-color:#7c3aed;">
               <div style="font-weight:800; margin-bottom:3px;">2. Postural Sway (Biodex Balance System)</div>
-              <div>${balSummary}. Removing visual feedback forces the nervous system to keep the <strong>Centre of Mass</strong> over the Base of Support using inner-ear and joint receptors alone.</div>
+              <div>${balSummary}. Shrinking the <strong>Base of Support</strong> from two feet to one leg (eyes open) makes keeping the <strong>Centre of Mass</strong> aligned far harder, challenging ankle proprioception and stabiliser muscles.</div>
             </div>
             <div class="report-st-box" style="border-left-color:#059669;">
               <div style="font-weight:800; margin-bottom:3px;">3. Isometric Mid-Thigh Pull (Hawkin Dynamics)</div>
@@ -3542,7 +3542,7 @@
             <div style="font-weight:800; color:#0369a1;">Follow-Up Classroom Discussion Questions (GCSE / A-Level / BTEC Sport Science)</div>
             <ol>
               <li>Why does tucking your knees before landing inflate Flight-Time jump height (<code>h = ⅛ g t²</code>), and why do sports scientists prefer the Impulse–Momentum method?</li>
-              <li>How would an athlete's postural stability change after an ankle injury, and which sensory systems help compensate when eyes are closed?</li>
+              <li>How does shrinking your <strong>Base of Support</strong> (two feet → one leg) affect postural stability, and how might an ankle injury impact single-leg balance in sport?</li>
               <li>Using <code>Torque = Force × Lever Arm</code>, explain why lifting a heavy box close to your body protects your lower back compared with holding it at arm's length.</li>
             </ol>
           </div>
@@ -3631,7 +3631,7 @@
           `   - Group maximum jump height: ${cmjMax} cm`,
           '',
           `2. Postural Sway (Biodex Balance System)`,
-          `   - Eyes Open: ${state.balance.open.toFixed(1)} | Eyes Closed: ${state.balance.closed.toFixed(1)} (${state.balance.mode.toUpperCase()})`,
+          `   - Two-Foot Stance (Eyes Open): ${state.balance.open.toFixed(1)} | One-Leg Stance (Eyes Open): ${state.balance.closed.toFixed(1)} (${state.balance.mode.toUpperCase()})`,
           '',
           `3. Isometric Mid-Thigh Pull (Hawkin Dynamics)`,
           `   - Demonstrations recorded: ${state.imtp.length}`,

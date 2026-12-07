@@ -28,8 +28,8 @@
 
 ### 0:35 – 0:45 | Station 2 — Postural Sway *(Visualiser: Tab 2)*
 - **Equipment:** Biodex Balance System
-- **Action:** Ask for one volunteer. Project the live Biodex bullseye trace. Run static two-feet eyes open, then eyes closed (or dynamic) to show the stability drop. Enter both Stability Index readings into Tab 2 to show the sway multiplier.
-- **Talking Point:** *"Balance is keeping your Centre of Mass over your Base of Support. Removing vision forces your nervous system to rely solely on inner-ear and joint receptors — drastically reducing stability."*
+- **Action:** Ask for one volunteer. Project the live Biodex bullseye trace. Run static **two-foot stance (eyes open)**, then **one-leg stance (eyes open)** to safely show the stability drop without the fall risk of closing the eyes. Enter both Stability Index readings into Tab 2 to show the sway multiplier.
+- **Talking Point:** *"Balance is keeping your Centre of Mass over your Base of Support. Moving from two feet to one leg halves your Base of Support, forcing ankle and hip stabilisers to work far harder — dramatically increasing sway."*
 
 ### 0:45 – 1:00 | Station 3 — Isometric Mid-Thigh Pull (IMTP) *(Visualiser: Tab 3)*
 - **Equipment:** Hawkin Dynamics Force Plates & IMTP Rig
@@ -59,7 +59,7 @@
    - My Mass: \_\_\_\_\_\_ kg *(Gravity Force = Mass × 9.81 = \_\_\_\_\_\_ N)*  
    - My Peak Force: \_\_\_\_\_\_ N &nbsp;|&nbsp; My Flight Time: \_\_\_\_\_\_ s → My Jump Height: \_\_\_\_\_\_ cm
 2. **Station 2 — Postural Sway (Biodex Balance System):**  
-   What happened to the volunteer's stability when their eyes were closed, and why?  
+   What happened to the volunteer's stability when they moved from **two feet** to **standing on one leg**, and why?  
    \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 3. **Station 3 — Kinetic Chains (Hawkin Dynamics IMTP):**  
    - Feet fixed on plates + fixed bar = **( Open / Closed )** kinetic chain.  
