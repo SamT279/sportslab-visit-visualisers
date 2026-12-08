@@ -2,7 +2,7 @@
 
 **Audience:** GCSE PE, BTEC Sport & A-Level PE School / College Visits  
 **Location:** SportsLab @ CCCU (Canterbury Christ Church University) & External Sports Halls / Pitches  
-**Companion Suite:** `biomechanics-lab-companion.html` • `physiology-lab-companion.html` • `field-testing-companion.html` *(All 100% Offline • Zero PII • Permanently Co-Branded)*
+**Companion Suite:** `biomechanics-lab-companion.html` • `physiology-lab-companion.html` • `field-testing-companion.html` • `kistler-live-cmj.html` (`SportsLab_Kistler_Live_CMJ.exe`) *(All 100% Offline • Zero PII • Permanently Co-Branded)*
 
 ---
 
@@ -23,6 +23,7 @@
 ### 0:15 – 0:35 | Station 1 — The "Everyone" Test: Countermovement Jump (CMJ) *(Visualiser: Tab 1)*
 - **Equipment:** Kistler Force Platform
 - **Action:** Queue students safely beside the platform. Zero the plate before each student. Have each student stand completely still for ~1–2 s (quiet standing baseline), then perform a maximal vertical jump.
+  - **Live Lab 1 Option (VH.0.03):** For hands-free 1000 Hz live streaming with **BioWare closed**, run `kistler-live-cmj\SportsLab_Kistler_Live_CMJ.exe` (via `kistler-live-cmj.html`), select the active Plate (`FP1`/`FP2`/`FP3`) and Pit (`A`–`H`), drag the Projector Window onto the second screen, and let pupils step on for automatic weighing, green cue + beep, MARS-style metrics, and live class leaderboard (press **Spacebar** when empty to zero).
   - **Safeguarding / Privacy Note:** Give each student their individual Mass quietly for their own paper worksheet rather than announcing or projecting raw `kg` on the big screen. Enter anonymous `Jumper #1, #2…` via **Drop Kistler Curve (`.txt`/`.csv`)**, **Curve Cursors (`t₁` & `t₂`)**, or **Flight Time (`Δt`)** so Jump Height (`cm`) calculates automatically ($h = \frac{g t^2}{8}$ and/or Impulse–Momentum) and updates the live class chart.
 - **Talking Point — Gravity & Inertia:** *"Standing still, gravity pulls you down ($F = m \times 9.81$). To overcome inertia and leave the ground, your muscles must create an upward force greater than your resting body weight."*
 

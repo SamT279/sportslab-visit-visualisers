@@ -7,6 +7,21 @@
 # Exclude personal HR / Contribution Point application draft
 Contribution_Point_Case.md
 
+# Exclude proprietary vendor installers / binaries (keep our own portable SportsLab_Kistler_Live_CMJ.exe)
+*.exe
+!kistler-live-cmj/SportsLab_Kistler_Live_CMJ.exe
+*.msi
+MARS-*
+
+# Exclude local lab PC hardware probe scripts, reports, and intermediate build files
+kistler-live-cmj/kistler_probe_report.txt
+kistler-live-cmj/dataserver_api_report.txt
+kistler-live-cmj/Kistler_Lab1_Hardware_Probe.ps1
+kistler-live-cmj/RUN_KISTLER_PROBE.bat
+kistler-live-cmj/Inspect_DataServer_API.ps1
+kistler-live-cmj/RUN_API_CHECK.bat
+kistler-live-cmj/dashboard.embedded.html
+
 # OS and editor metadata
 .DS_Store
 Thumbs.db

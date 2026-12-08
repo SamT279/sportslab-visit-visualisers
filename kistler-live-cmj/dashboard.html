@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportsLab @ CCCU — Live Kistler CMJ</title>
+  <style>
+    :root {
+      --bg: #081020;
+      --bg-elevated: #0f1a30;
+      --surface: #14223d;
+      --surface-hover: #1b2d4f;
+      --border: #253a60;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --bg-elevated: #e2e8f0;
+      --surface: #ffffff;
+      --surface-hover: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.12);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.12);
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.4;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .logo-strip { display: flex; align-items: center; gap: 8px; }
+    .logo-slot {
+      height: 44px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .logo-slot img { height: 34px; width: auto; display: block; flex-shrink: 0; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand .sub { font-size: 0.76rem; color: var(--text-muted); }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: 0.82rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      padding: 6px 11px;
+    }
+    button { cursor: pointer; font-weight: 700; transition: all 0.14s ease; }
+    button:hover { background: var(--surface-hover); border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #061322; border-color: var(--accent); }
+    button.primary:hover { filter: brightness(1.08); }
+    button.green { background: var(--green); color: #041d15; border-color: var(--green); }
+    button.amber { background: var(--amber); color: #1c1002; border-color: var(--amber); }
+    button.danger { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); }
+    button.danger:hover { background: var(--rose); color: #fff; }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .pill-green { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .pill-accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .pill-amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .pill-rose { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+    .pill-purple { background: var(--purple-soft); border-color: var(--purple); color: var(--purple); }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+    .dot.pulse { animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
+
+    main {
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2, .card h3 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Hardware Bar */
+    .hw-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hw-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .hw-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* Live Traffic-Light Cue Banner */
+    .cue-banner {
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .cue-banner.idle { border-color: var(--border); background: var(--surface); }
+    .cue-banner.weighing { border-color: var(--amber); background: var(--amber-soft); }
+    .cue-banner.ready { border-color: var(--green); background: var(--green-soft); }
+    .cue-banner.jumping { border-color: var(--accent); background: var(--accent-soft); }
+    .cue-banner.captured { border-color: var(--purple); background: var(--purple-soft); }
+    .cue-banner.disconnected { border-color: var(--rose); background: var(--rose-soft); }
+
+    .cue-title { font-size: 1.45rem; font-weight: 900; letter-spacing: -0.01em; }
+    .cue-sub { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+    .cue-live-readout {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+    .live-fz { font-size: 2.1rem; font-weight: 900; color: var(--accent); }
+    .live-fz small { font-size: 0.9rem; font-weight: 700; color: var(--text-muted); margin-left: 4px; }
+
+    .progress-track {
+      width: 180px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-fill { height: 100%; width: 0%; background: var(--amber); transition: width 0.08s linear; }
+
+    /* Hero KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 800; }
+    .kpi .val { font-size: 1.55rem; font-weight: 900; margin-top: 3px; }
+    .kpi .sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    .text-accent { color: var(--accent); }
+    .text-green { color: var(--green); }
+    .text-amber { color: var(--amber); }
+    .text-rose { color: var(--rose); }
+    .text-purple { color: var(--purple); }
+
+    /* Main Split Grid */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 1060px) { .grid-main { grid-template-columns: 1fr; } }
+
+    .stage {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    canvas.osc { width: 100%; height: 220px; display: block; }
+
+    /* MARS Metrics Grid */
+    .mars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 820px) { .mars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .mars-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mars-box .ml { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+    .mars-box .mv { font-size: 1.08rem; font-weight: 800; margin-top: 2px; }
+    .mars-box .ms { font-size: 0.7rem; color: var(--text-muted); }
+
+    .table-wrap { max-height: 230px; overflow-y: auto; margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { position: sticky; top: 0; background: var(--bg-elevated); font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); }
+    tr.selected-row { background: var(--accent-soft); }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: var(--surface-hover); }
+
+    .phase-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+
+    /* Interactive VH.0.03 Pit Layout Mini-Map */
+    .pit-panel {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pit-map-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+    .pit-floor {
+      display: grid;
+      grid-template-columns: repeat(2, 34px);
+      gap: 3px;
+      background: rgba(180, 95, 70, 0.22);
+      border: 1px solid rgba(180, 95, 70, 0.45);
+      border-radius: 7px;
+      padding: 6px 10px;
+      justify-items: center;
+    }
+    .pit-tile {
+      width: 32px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid #2563eb;
+      background: rgba(37, 99, 235, 0.28);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pit-tile:hover { background: rgba(56, 189, 248, 0.45); border-color: var(--accent); }
+    .pit-tile.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #041d15;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+    }
+    .pit-span2 { grid-column: span 2; }
+    .pit-ctrl-room {
+      grid-column: span 2;
+      width: 100%;
+      text-align: center;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 4px;
+      padding: 2px 4px;
+      margin-top: 3px;
+    }
+
+    /* Projector Mode Overrides (?view=projector) */
+    body.projector .control-only { display: none !important; }
+    body.projector header { padding: 8px 18px; }
+    body.projector main { max-width: 100%; padding: 12px 20px 18px; gap: 12px; }
+    body.projector .cue-title { font-size: 2.3rem; }
+    body.projector .cue-sub { font-size: 1.1rem; }
+    body.projector .live-fz { font-size: 2.8rem; }
+    body.projector .kpi .val { font-size: 2.15rem; }
+    body.projector .kpi .lbl { font-size: 0.8rem; }
+    body.projector canvas.osc { height: 240px; }
+
+    /* Print Report Sheet */
+    #printSheet { display: none; }
+    @media print {
+      header, main { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      #printSheet { display: block !important; padding: 14mm; font-family: system-ui, sans-serif; color: #0f172a; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-strip">
+        <div class="logo-slot"><img src="{{CCCU_LOGO}}" alt="CCCU Logo" /></div>
+        <div class="logo-slot"><img src="{{SPORTSLAB_LOGO}}" alt="SportsLab @ CCCU Logo" /></div>
+      </div>
+      <div>
+        <h1>SportsLab @ CCCU — Live Kistler CMJ</h1>
+        <div class="sub">Real-Time 1000 Hz Force Platform Streaming • MARS-Style CMJ Engine • Offline &amp; Zero PII</div>
+      </div>
+    </div>
+    <div class="controls">
+      <span id="connPill" class="pill pill-amber"><span class="dot pulse"></span> <span id="connText">Connecting...</span></span>
+      <button id="shieldBtn" class="pill pill-green" title="Keep pupil body mass (kg) off the big screen">Shield Mass: ON</button>
+      <select id="methodSelect" title="Primary Jump Height Calculation Method">
+        <option value="impulse" selected>Primary: Impulse–Momentum (v²/2g)</option>
+        <option value="flight">Primary: Flight Time (⅛gt²)</option>
+      </select>
+      <button id="audioBtn" class="control-only">Cue Beep: ON</button>
+      <button id="themeBtn">Bright Mode</button>
+      <button id="openProjectorBtn" class="primary control-only">Open Projector Window ↗</button>
+      <button id="printBtn" class="control-only">Print / PDF</button>
+      <button id="exportCsvBtn" class="control-only">Export CSV</button>
+      <button id="clearSessionBtn" class="danger control-only">Wipe Session</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Technician Hardware Controls (hidden in Projector View) -->
+    <section class="card control-only">
+      <div class="hw-bar">
+        <div class="hw-group">
+          <span class="hw-label">Source:</span>
+          <select id="sourceSelect">
+            <option value="kistler">Kistler DataServer (Live Plate — BioWare Closed)</option>
+            <option value="simulator">Built-In 1000 Hz Simulator (Test / Demo)</option>
+          </select>
+          <span class="hw-label">Plate:</span>
+          <select id="plateSelect" style="max-width:230px;"></select>
+          <span class="hw-label">Pit (VH.0.03):</span>
+          <select id="pitSelect">
+            <option value="A">Pit A (Ch 1–8)</option>
+            <option value="B">Pit B (Ch 9–16)</option>
+            <option value="C">Pit C (Ch 17–24)</option>
+            <option value="D">Pit D (Ch 25–32)</option>
+            <option value="E">Pit E (Ch 33–40)</option>
+            <option value="F">Pit F (Ch 41–48)</option>
+            <option value="G">Pit G (Ch 49–56)</option>
+            <option value="H">Pit H (Ch 57–64)</option>
+          </select>
+          <span class="hw-label">Range:</span>
+          <select id="rangeSelect" title="Amplifier force range (Range4 recommended for jumping)">
+            <option value="Range4" selected>Range4 (Jump)</option>
+            <option value="Range3">Range3</option>
+            <option value="Range2">Range2</option>
+            <option value="Range1">Range1 (Sensitive)</option>
+          </select>
+          <button id="connectBtn" class="green">Connect Plate</button>
+          <button id="disconnectBtn" style="display:none;">Disconnect</button>
+        </div>
+        <div class="hw-group">
+          <button id="zeroBtn" class="amber" title="Zero / Read Offsets on empty plate (Spacebar)">Zero / Re-Arm Plate</button>
+          <button id="simJumpBtn" class="primary" style="display:none;">Simulate Live Jump ▶</button>
+          <button id="undoBtn">Undo Last</button>
+        </div>
+      </div>
+
+      <!-- VH.0.03 Interactive Pit Layout + Advanced DAQ Settings -->
+      <div class="pit-panel">
+        <div class="pit-map-wrap">
+          <div class="pit-floor" aria-label="VH.0.03 Force Platform Pit Layout">
+            <button type="button" class="pit-tile pit-span2" data-pit="H" title="Pit H: Channels 57–64">H</button>
+            <button type="button" class="pit-tile pit-span2" data-pit="G" title="Pit G: Channels 49–56">G</button>
+            <button type="button" class="pit-tile" data-pit="E" title="Pit E: Channels 33–40">E</button>
+            <button type="button" class="pit-tile" data-pit="F" title="Pit F: Channels 41–48">F</button>
+            <button type="button" class="pit-tile" data-pit="C" title="Pit C: Channels 17–24">C</button>
+            <button type="button" class="pit-tile" data-pit="D" title="Pit D: Channels 25–32">D</button>
+            <button type="button" class="pit-tile pit-span2" data-pit="B" title="Pit B: Channels 9–16">B</button>
+            <button type="button" class="pit-tile pit-span2 active" data-pit="A" title="Pit A: Channels 1–8">A</button>
+            <div class="pit-ctrl-room">Control Room</div>
+          </div>
+          <div style="font-size:0.78rem;">
+            <div style="font-weight:800; color:var(--text);">VH.0.03 Pit &amp; Calibration Selector</div>
+            <div id="pitSelectedInfo" style="color:var(--accent); font-weight:700; margin-top:2px;">Pit A • Channels 1–8</div>
+            <div style="color:var(--text-muted); font-size:0.72rem; margin-top:3px; max-width:300px;">
+              Pick the physical <strong>Plate (FP1–FP3)</strong> and click its <strong>Pit (A–H)</strong> — automatically applies that plate's exact BioWare calibration sensitivities on that pit's cable channels!
+            </div>
+          </div>
+        </div>
+
+        <div class="hw-group">
+          <span class="hw-label">Board:</span>
+          <select id="boardSelect" style="max-width:205px;"></select>
+          <span class="hw-label">InstaCal #:</span>
+          <input id="boardNumInput" type="number" min="0" max="15" value="0" style="width:54px;" />
+          <span class="hw-label">Fz Sign:</span>
+          <select id="signSelect">
+            <option value="auto" selected>Auto</option>
+            <option value="normal">+1 (Normal)</option>
+            <option value="invert">-1 (Invert)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="hwDetailLine" style="margin-top:8px; font-size:0.78rem; color:var(--text-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <span id="hwStatusDetail">Ready. Select your Plate + Pit above and click Connect Plate.</span>
+        <span id="lanInfo"></span>
+      </div>
+    </section>
+
+    <!-- Live Traffic-Light Status Banner (Both Views — Giant in Projector View!) -->
+    <section id="cueBanner" class="cue-banner idle">
+      <div>
+        <div id="cueTitle" class="cue-title">STEP ONTO PLATE &amp; STAND STILL</div>
+        <div id="cueSub" class="cue-sub">Hands on hips • Feet shoulder-width apart • Wait for GREEN cue before jumping</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+        <div id="weighProgressWrap" style="display:none;">
+          <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--amber); margin-bottom:4px;">Measuring Baseline...</div>
+          <div class="progress-track"><div id="weighProgressFill" class="progress-fill"></div></div>
+        </div>
+        <div class="cue-live-readout">
+          <div>
+            <div style="font-size:0.68rem; text-transform:uppercase; color:var(--text-muted); font-weight:800;">Live Vertical Force (Fz)</div>
+            <div class="live-fz"><span id="liveFzNum">0</span><small>N</small></div>
+          </div>
+          <div id="liveBwWrap" style="display:none;">
+            <div style="font-size:0.68rem; text-transform:uppercase; color:var(--text-muted); font-weight:800;">Relative Force</div>
+            <div class="live-fz" style="color:var(--green);"><span id="liveBwNum">1.00</span><small>× BW</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Hero KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="lbl">Latest Jump Height</div>
+        <div id="kpiLastH" class="val text-accent">—</div>
+        <div id="kpiLastSub" class="sub">Waiting for jump</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Class Best Jump</div>
+        <div id="kpiBestH" class="val text-amber">—</div>
+        <div id="kpiBestSub" class="sub">Anonymous best</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Class Mean Height</div>
+        <div id="kpiMeanH" class="val text-green">—</div>
+        <div id="kpiCountSub" class="sub">0 jumps recorded</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Latest Peak Force</div>
+        <div id="kpiLastF" class="val text-purple">—</div>
+        <div id="kpiLastFBw" class="sub">Propulsion peak</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Latest Peak Power</div>
+        <div id="kpiLastP" class="val text-rose">—</div>
+        <div id="kpiLastPWkg" class="sub">Concentric P = F × v</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Combined Class Height</div>
+        <div id="kpiTotalM" class="val text-accent">0.0 m</div>
+        <div id="kpiTotalComp" class="sub">Group total</div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Visualisation Area -->
+    <section class="grid-main">
+      <!-- Left: Live 1000 Hz Oscilloscope + Last Captured MARS Phase Curve -->
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card">
+          <h3>
+            <span>Live 1000 Hz Force Stream (Fz Oscilloscope)</span>
+            <span id="streamRatePill" class="pill pill-accent">1000 Hz • Live</span>
+          </h3>
+          <div class="stage">
+            <canvas id="oscCanvas" class="osc" width="760" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>
+            <span id="curveCardTitle">Captured Jump — MARS Phase Analysis</span>
+            <span id="curveMethodPill" class="pill pill-purple">Impulse–Momentum vs. Flight Time</span>
+          </h3>
+          <div class="stage">
+            <svg id="phaseCurveSvg" viewBox="0 0 720 265" width="100%" height="265" role="img" aria-label="Captured CMJ force-time curve with biomechanics phases"></svg>
+          </div>
+          <div class="phase-legend">
+            <span><i class="swatch" style="background:#f43f5e;"></i>Unweighting</span>
+            <span><i class="swatch" style="background:#f59e0b;"></i>Braking (Eccentric)</span>
+            <span><i class="swatch" style="background:#a78bfa;"></i>Propulsion (Concentric)</span>
+            <span><i class="swatch" style="background:#10b981;"></i>Flight (0 N)</span>
+            <span><i class="swatch" style="background:#38bdf8;"></i>Force Trace (Fz)</span>
+          </div>
+          <!-- MARS-Style Detailed Variables for Selected Jump -->
+          <div class="mars-grid" id="marsGrid">
+            <div class="mars-box"><div class="ml">Impulse Height</div><div id="mImpH" class="mv text-purple">—</div><div class="ms">h = v² / 2g</div></div>
+            <div class="mars-box"><div class="ml">Flight Height</div><div id="mFltH" class="mv text-green">—</div><div class="ms">h = ⅛ g t²</div></div>
+            <div class="mars-box"><div class="ml">Take-off Velocity</div><div id="mVto" class="mv text-accent">—</div><div class="ms">Net impulse ÷ m</div></div>
+            <div class="mars-box"><div class="ml">Flight Time</div><div id="mFt" class="mv">—</div><div class="ms">Airborne Δt</div></div>
+            <div class="mars-box"><div class="ml">Peak Power</div><div id="mPeakP" class="mv text-rose">—</div><div id="mPeakPWkg" class="ms">W &amp; W/kg</div></div>
+            <div class="mars-box"><div class="ml">Mean Power</div><div id="mMeanP" class="mv">—</div><div class="ms">Concentric push-off</div></div>
+            <div class="mars-box"><div class="ml">CM Depth &amp; Time</div><div id="mDepth" class="mv text-amber">—</div><div id="mTtt" class="ms">Time to take-off</div></div>
+            <div class="mars-box"><div class="ml">RSI-Modified</div><div id="mRsi" class="mv text-accent">—</div><div id="mLandF" class="ms">Landing peak</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Class Leaderboard Bar Chart + Anonymous Attempts Table -->
+      <div class="card" style="display:flex; flex-direction:column;">
+        <h3>
+          <span>Live Class Jump Heights vs. Benchmarks</span>
+          <span style="display:flex; gap:10px; align-items:center; font-size:0.78rem; font-weight:600; color:var(--text-muted);">
+            <label style="cursor:pointer;"><input type="checkbox" id="benchToggle" checked style="width:auto; margin-right:4px;" />Athletes</label>
+            <label style="cursor:pointer;"><input type="checkbox" id="animalToggle" style="width:auto; margin-right:4px;" />Animals</label>
+          </span>
+        </h3>
+        <div class="stage" style="flex:1; min-height:290px;">
+          <svg id="classChartSvg" viewBox="0 0 640 320" width="100%" height="320" role="img" aria-label="Live class CMJ height bar chart"></svg>
+        </div>
+
+        <div class="table-wrap control-only" id="jumpsTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Imp. H</th>
+                <th>Flt. H</th>
+                <th>Peak F</th>
+                <th id="relMassTh">Rel. F</th>
+                <th>Peak W/kg</th>
+                <th>RSI-mod</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="jumpsTbody">
+              <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Step onto the force plate (or click Simulate Live Jump) to capture anonymous CMJ attempts automatically.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="printSheet"></section>
+
+  <script>
+    (function () {
+      'use strict';
+      const isProjector = new URLSearchParams(location.search).get('view') === 'projector';
+      if (isProjector) document.body.classList.add('projector');
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+      let ui = {
+        shieldMass: true,
+        method: 'impulse',
+        audioOn: true,
+        selectedId: null,
+        lastJumpCount: 0,
+        lastPhase: 'IDLE',
+        jumps: [],
+        oscPts: [],
+        live: null,
+        status: null
+      };
+
+      // Simple Web Audio cue beep (zero external files!)
+      let audioCtx = null;
+      function beep(freq, durMs) {
+        if (!ui.audioOn || isProjector) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durMs / 1000);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + durMs / 1000);
+        } catch (e) {}
+      }
+
+      async function apiPost(path, body) {
+        const res = await fetch(path, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body || {})
+        });
+        return res.json();
+      }
+
+      // Controls
+      $('themeBtn').addEventListener('click', () => {
+        const light = document.body.classList.toggle('light');
+        $('themeBtn').textContent = light ? 'Dark Mode' : 'Bright Mode';
+        renderAll();
+      });
+
+      $('shieldBtn').addEventListener('click', () => {
+        ui.shieldMass = !ui.shieldMass;
+        $('shieldBtn').textContent = ui.shieldMass ? 'Shield Mass: ON' : 'Shield Mass: OFF';
+        $('shieldBtn').className = ui.shieldMass ? 'pill pill-green' : 'pill pill-amber';
+        renderAll();
+      });
+
+      $('methodSelect').addEventListener('change', () => {
+        ui.method = $('methodSelect').value;
+        apiPost('/api/prefs', { method: ui.method }).catch(() => {});
+        renderAll();
+      });
+
+      $('audioBtn').addEventListener('click', () => {
+        ui.audioOn = !ui.audioOn;
+        $('audioBtn').textContent = ui.audioOn ? 'Cue Beep: ON' : 'Cue Beep: OFF';
+      });
+
+      $('openProjectorBtn').addEventListener('click', () => {
+        window.open(location.origin + '/?view=projector', 'SportsLabProjector', 'width=1440,height=900');
+      });
+
+      const PIT_CH = { A:'1–8', B:'9–16', C:'17–24', D:'25–32', E:'33–40', F:'41–48', G:'49–56', H:'57–64' };
+      let platesMeta = [];
+
+      function syncPitUi(pit) {
+        const p = (pit || 'A').toUpperCase();
+        $('pitSelect').value = p;
+        document.querySelectorAll('.pit-tile').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.pit === p);
+        });
+        const isRawBio = $('plateSelect').value === '__BIOWARE_CONFIG__';
+        $('pitSelect').disabled = isRawBio;
+        $('rangeSelect').disabled = isRawBio;
+        $('pitSelectedInfo').textContent = isRawBio
+          ? 'Using BioWare config.xml directly'
+          : `Pit ${p} • Channels ${PIT_CH[p] || '1–8'} (${$('rangeSelect').value})`;
+        refreshConnectButtonLabel();
+      }
+
+      function refreshConnectButtonLabel() {
+        const st = ui.status;
+        if (!st || !st.connected) {
+          $('connectBtn').style.display = 'inline-block';
+          $('connectBtn').textContent = $('sourceSelect').value === 'simulator' ? 'Start Simulator' : 'Connect Plate';
+          return;
+        }
+        const changed =
+          $('sourceSelect').value !== st.mode ||
+          $('plateSelect').value !== (st.plateKey || '') ||
+          $('pitSelect').value !== (st.pit || 'A') ||
+          $('rangeSelect').value !== (st.range || 'Range4');
+        if (changed) {
+          $('connectBtn').style.display = 'inline-block';
+          $('connectBtn').textContent = 'Apply & Switch Plate';
+        } else {
+          $('connectBtn').style.display = 'none';
+        }
+      }
+
+      $('sourceSelect').addEventListener('change', () => {
+        const isSim = $('sourceSelect').value === 'simulator';
+        $('simJumpBtn').style.display = isSim ? 'inline-block' : 'none';
+        refreshConnectButtonLabel();
+      });
+
+      $('plateSelect').addEventListener('change', () => {
+        const meta = platesMeta.find((x) => x.key === $('plateSelect').value);
+        if (meta && meta.defaultPit && meta.key !== '__BIOWARE_CONFIG__') {
+          syncPitUi(meta.defaultPit);
+        } else {
+          syncPitUi($('pitSelect').value);
+        }
+      });
+
+      $('pitSelect').addEventListener('change', () => syncPitUi($('pitSelect').value));
+      $('rangeSelect').addEventListener('change', () => syncPitUi($('pitSelect').value));
+      document.querySelectorAll('.pit-tile').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if ($('plateSelect').value === '__BIOWARE_CONFIG__') return;
+          syncPitUi(btn.dataset.pit);
+        });
+      });
+
+      $('connectBtn').addEventListener('click', async () => {
+        $('connectBtn').disabled = true;
+        try {
+          const r = await apiPost('/api/connect', {
+            mode: $('sourceSelect').value,
+            boardType: parseInt($('boardSelect').value, 10),
+            boardNum: parseInt($('boardNumInput').value, 10) || 0,
+            sign: $('signSelect').value,
+            plateKey: $('plateSelect').value,
+            pit: $('pitSelect').value,
+            range: $('rangeSelect').value
+          });
+          if (!r.ok) alert('Connection note: ' + (r.error || 'Unknown error'));
+          await pollAll();
+        } finally {
+          $('connectBtn').disabled = false;
+        }
+      });
+
+      $('disconnectBtn').addEventListener('click', async () => {
+        await apiPost('/api/disconnect');
+        await pollAll();
+      });
+
+      $('zeroBtn').addEventListener('click', async () => {
+        await apiPost('/api/zero');
+      });
+
+      $('simJumpBtn').addEventListener('click', async () => {
+        await apiPost('/api/sim-jump');
+      });
+
+      $('undoBtn').addEventListener('click', async () => {
+        await apiPost('/api/undo');
+        await pollAll();
+      });
+
+      $('clearSessionBtn').addEventListener('click', async () => {
+        if (!confirm('Wipe all in-memory session jumps now?')) return;
+        await apiPost('/api/clear');
+        ui.selectedId = null;
+        await pollAll();
+      });
+
+      $('benchToggle').addEventListener('change', renderClassChart);
+      $('animalToggle').addEventListener('change', renderClassChart);
+
+      $('exportCsvBtn').addEventListener('click', () => {
+        if (!ui.jumps.length) return alert('No jumps recorded yet.');
+        const cols = ['ID','ImpulseHeight_cm','FlightHeight_cm','TakeoffVel_ms','FlightTime_ms','PeakForce_N','RelPeakForce_BW','MeanPropForce_N','PeakPower_W','RelPeakPower_Wkg','MeanPower_W','CMDepth_cm','TimeToTakeoff_ms','RSI_mod','PeakLanding_BW'];
+        const rows = [cols.join(',')];
+        ui.jumps.forEach((j) => {
+          rows.push([
+            j.label, j.impulseHeightCm.toFixed(2), j.flightHeightCm.toFixed(2),
+            j.takeoffVelMs.toFixed(3), j.flightTimeMs.toFixed(1),
+            j.peakForceN.toFixed(1), j.relPeakForceBw.toFixed(2), j.meanPropForceN.toFixed(1),
+            j.peakPowerW.toFixed(1), j.relPeakPowerWkg.toFixed(2), j.meanPowerW.toFixed(1),
+            j.cmDepthCm.toFixed(1), j.timeToTakeoffMs.toFixed(0), j.rsiMod.toFixed(2), j.peakLandingBw.toFixed(2)
+          ].join(','));
+        });
+        const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'sportslab-kistler-cmj-anonymous.csv';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      $('printBtn').addEventListener('click', () => {
+        buildPrintSheet();
+        window.print();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (e.code === 'Space') { e.preventDefault(); apiPost('/api/zero'); }
+      });
+
+      function primaryHeight(j) {
+        return ui.method === 'flight' ? j.flightHeightCm : j.impulseHeightCm;
+      }
+
+      function themeCols() {
+        const light = document.body.classList.contains('light');
+        return {
+          text: light ? '#0f172a' : '#f1f5f9',
+          muted: light ? '#475569' : '#94a3b8',
+          grid: light ? '#cbd5e1' : '#24375a',
+          accent: light ? '#0284c7' : '#38bdf8',
+          green: light ? '#059669' : '#10b981',
+          amber: light ? '#d97706' : '#f59e0b',
+          rose: light ? '#e11d48' : '#f43f5e',
+          purple: light ? '#7c3aed' : '#a78bfa'
+        };
+      }
+
+      function updateHeaderAndCue() {
+        const st = ui.status;
+        const lv = ui.live;
+        if (!st || !lv) return;
+
+        // Sync method from server in Projector View
+        if (isProjector && st.method && st.method !== ui.method) {
+          ui.method = st.method;
+          $('methodSelect').value = ui.method;
+        }
+
+        const pill = $('connPill');
+        if (st.connected) {
+          pill.className = st.mode === 'kistler' ? 'pill pill-green' : 'pill pill-accent';
+          $('connText').textContent = st.mode === 'kistler'
+            ? `LIVE PLATE: ${st.plateName || 'Kistler'} @ ${st.sampleRate} Hz`
+            : `SIMULATOR @ ${st.sampleRate} Hz`;
+        } else {
+          pill.className = 'pill pill-rose';
+          $('connText').textContent = 'Disconnected';
+        }
+
+        if (!isProjector) {
+          refreshConnectButtonLabel();
+          $('disconnectBtn').style.display = st.connected ? 'inline-block' : 'none';
+          $('simJumpBtn').style.display = (st.connected && st.mode === 'simulator') ? 'inline-block' : 'none';
+          $('hwStatusDetail').textContent = st.message || 'Ready.';
+          $('lanInfo').textContent = st.projectorUrl ? `Projector URL: ${st.projectorUrl}` : '';
+        }
+
+        $('streamRatePill').textContent = st.connected ? `${st.sampleRate} Hz • ${st.plateName || st.mode}` : 'Stopped';
+
+        // Sound cues on phase transitions
+        if (lv.phase === 'READY' && ui.lastPhase !== 'READY') beep(880, 140);
+        if (lv.phase === 'CAPTURED' && ui.lastPhase !== 'CAPTURED') beep(1180, 180);
+        ui.lastPhase = lv.phase;
+
+        const banner = $('cueBanner');
+        const map = {
+          DISCONNECTED: ['disconnected', 'PLATE NOT CONNECTED', 'Click "Connect Plate" (or Simulator) to start live 1000 Hz streaming'],
+          IDLE: ['idle', 'STEP ONTO PLATE & STAND STILL', 'Feet shoulder-width apart • Hands on hips • Wait for GREEN cue'],
+          WEIGHING: ['weighing', 'HOLD STILL — MEASURING BASELINE...', 'Stay motionless for 1 second (body mass stays shielded on screen)'],
+          READY: ['ready', 'READY — JUMP MAXIMALLY!', 'Explode straight up and land softly back on the Kistler plate!'],
+          JUMPING: ['jumping', 'CAPTURING JUMP...', 'Unweighting → Braking → Propulsion → Flight → Landing'],
+          CAPTURED: ['captured', 'JUMP CAPTURED! STEP OFF PLATE', 'Results updated live below — next pupil ready once plate clears']
+        };
+        const cfg = map[lv.phase] || map.IDLE;
+        banner.className = 'cue-banner ' + cfg[0];
+        $('cueTitle').textContent = cfg[1];
+        $('cueSub').textContent = cfg[2];
+
+        $('liveFzNum').textContent = Math.round(lv.currentFz);
+        if (lv.bwN > 150) {
+          $('liveBwWrap').style.display = 'block';
+          $('liveBwNum').textContent = (lv.currentFz / lv.bwN).toFixed(2);
+        } else {
+          $('liveBwWrap').style.display = 'none';
+        }
+
+        if (lv.phase === 'WEIGHING') {
+          $('weighProgressWrap').style.display = 'block';
+          $('weighProgressFill').style.width = `${Math.round((lv.weighProgress || 0) * 100)}%`;
+        } else {
+          $('weighProgressWrap').style.display = 'none';
+        }
+      }
+
+      function drawOscilloscope() {
+        const canvas = $('oscCanvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        const c = themeCols();
+        ctx.clearRect(0, 0, W, H);
+
+        const pts = ui.oscPts || [];
+        const bwN = ui.live ? ui.live.bwN : 0;
+        let maxF = 1800;
+        for (let i = 0; i < pts.length; i++) if (pts[i] * 1.15 > maxF) maxF = pts[i] * 1.15;
+        maxF = Math.ceil(maxF / 500) * 500;
+
+        const padL = 48, padR = 14, padT = 16, padB = 22;
+        const pW = W - padL - padR, pH = H - padT - padB;
+        const yS = (f) => padT + pH - (Math.max(0, f) / maxF) * pH;
+
+        ctx.font = '11px system-ui, sans-serif';
+        for (let i = 0; i <= 4; i++) {
+          const f = (maxF / 4) * i;
+          const y = yS(f);
+          ctx.strokeStyle = c.grid; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+          ctx.fillStyle = c.muted; ctx.textAlign = 'right';
+          ctx.fillText(Math.round(f) + ' N', padL - 6, y + 4);
+        }
+
+        if (bwN > 150) {
+          const yBw = yS(bwN);
+          ctx.strokeStyle = c.amber; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
+          ctx.beginPath(); ctx.moveTo(padL, yBw); ctx.lineTo(W - padR, yBw); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = c.amber; ctx.textAlign = 'left';
+          ctx.fillText(`Quiet Standing Weight (${Math.round(bwN)} N)`, padL + 6, yBw - 5);
+        }
+
+        if (pts.length > 1) {
+          ctx.strokeStyle = c.accent; ctx.lineWidth = 2.4; ctx.lineJoin = 'round';
+          ctx.beginPath();
+          for (let i = 0; i < pts.length; i++) {
+            const x = padL + (i / (pts.length - 1)) * pW;
+            const y = yS(pts[i]);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = c.muted; ctx.textAlign = 'center';
+          ctx.fillText('Live vertical force (Fz) trace will stream here once connected.', W / 2, H / 2);
+        }
+
+        ctx.fillStyle = c.muted; ctx.textAlign = 'right';
+        ctx.fillText('Rolling 4.0 s live window →', W - padR, H - 5);
+      }
+
+      function renderKpisAndTable() {
+        const list = ui.jumps;
+        if (!list.length) {
+          $('kpiLastH').textContent = '—'; $('kpiLastSub').textContent = 'Waiting for jump';
+          $('kpiBestH').textContent = '—'; $('kpiBestSub').textContent = 'Anonymous best';
+          $('kpiMeanH').textContent = '—'; $('kpiCountSub').textContent = '0 jumps recorded';
+          $('kpiLastF').textContent = '—'; $('kpiLastFBw').textContent = 'Propulsion peak';
+          $('kpiLastP').textContent = '—'; $('kpiLastPWkg').textContent = 'Concentric P = F × v';
+          $('kpiTotalM').textContent = '0.0 m'; $('kpiTotalComp').textContent = 'Group total';
+          $('jumpsTbody').innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Step onto the force plate (or click Simulate Live Jump) to capture anonymous CMJ attempts automatically.</td></tr>';
+          renderSelectedJump(null);
+          return;
+        }
+
+        const latest = list[list.length - 1];
+        const heights = list.map(primaryHeight);
+        const totalM = heights.reduce((a, b) => a + b, 0) / 100;
+        const meanH = (totalM * 100) / list.length;
+        let best = list[0];
+        list.forEach((j) => { if (primaryHeight(j) > primaryHeight(best)) best = j; });
+
+        $('kpiLastH').textContent = primaryHeight(latest).toFixed(1) + ' cm';
+        $('kpiLastSub').textContent = `${latest.label} • ${ui.method === 'impulse' ? 'Impulse–Momentum' : 'Flight Time'}`;
+        $('kpiBestH').textContent = primaryHeight(best).toFixed(1) + ' cm';
+        $('kpiBestSub').textContent = `${best.label} (${best.relPeakPowerWkg.toFixed(1)} W/kg)`;
+        $('kpiMeanH').textContent = meanH.toFixed(1) + ' cm';
+        $('kpiCountSub').textContent = `${list.length} anonymous jump${list.length === 1 ? '' : 's'}`;
+        $('kpiLastF').textContent = Math.round(latest.peakForceN).toLocaleString() + ' N';
+        $('kpiLastFBw').textContent = `${latest.relPeakForceBw.toFixed(2)}× Body Weight`;
+        $('kpiLastP').textContent = Math.round(latest.peakPowerW).toLocaleString() + ' W';
+        $('kpiLastPWkg').textContent = `${latest.relPeakPowerWkg.toFixed(1)} W/kg peak`;
+        $('kpiTotalM').textContent = totalM.toFixed(1) + ' m';
+        $('kpiTotalComp').textContent = totalM >= 10 ? 'Higher than a 3-storey building!' : (totalM >= 4.4 ? 'Taller than a double-decker bus!' : 'Keep jumping!');
+
+        $('relMassTh').textContent = ui.shieldMass ? 'Rel. F' : 'Mass / Rel. F';
+        const sel = list.find((j) => j.id === ui.selectedId) || latest;
+        ui.selectedId = sel.id;
+
+        $('jumpsTbody').innerHTML = list.slice().reverse().map((j) => {
+          const massCol = ui.shieldMass
+            ? `${j.relPeakForceBw.toFixed(2)}× BW`
+            : `${j.massKg.toFixed(1)} kg (${j.relPeakForceBw.toFixed(2)}×)`;
+          return `<tr data-jid="${j.id}" class="${j.id === sel.id ? 'selected-row' : ''}">
+            <td><strong>${esc(j.label)}</strong></td>
+            <td class="text-purple"><strong>${j.impulseHeightCm.toFixed(1)} cm</strong></td>
+            <td class="text-green">${j.flightHeightCm.toFixed(1)} cm</td>
+            <td>${Math.round(j.peakForceN)} N</td>
+            <td>${massCol}</td>
+            <td class="text-rose">${j.relPeakPowerWkg.toFixed(1)}</td>
+            <td>${j.rsiMod.toFixed(2)}</td>
+            <td><button type="button" data-del="${j.id}" style="padding:2px 6px; font-size:0.7rem;">✕</button></td>
+          </tr>`;
+        }).join('');
+
+        $('jumpsTbody').querySelectorAll('tr[data-jid]').forEach((tr) => {
+          tr.addEventListener('click', (e) => {
+            if (e.target.closest('[data-del]')) return;
+            ui.selectedId = parseInt(tr.dataset.jid, 10);
+            renderAll();
+          });
+        });
+        $('jumpsTbody').querySelectorAll('[data-del]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await apiPost('/api/delete', { id: parseInt(btn.dataset.del, 10) });
+            await pollAll();
+          });
+        });
+
+        renderSelectedJump(sel);
+      }
+
+      function renderSelectedJump(j) {
+        const svg = $('phaseCurveSvg');
+        const c = themeCols();
+        if (!j) {
+          $('curveCardTitle').textContent = 'Captured Jump — MARS Phase Analysis';
+          ['mImpH','mFltH','mVto','mFt','mPeakP','mMeanP','mDepth','mRsi'].forEach((id) => { $(id).textContent = '—'; });
+          svg.innerHTML = `<text x="360" y="135" text-anchor="middle" fill="${c.muted}" font-size="14">Captured CMJ phase breakdown (Unweighting • Braking • Propulsion • Flight) will appear automatically after the first jump.</text>`;
+          return;
+        }
+
+        $('curveCardTitle').textContent = `${j.label} — MARS Phase & Impulse Analysis`;
+        $('mImpH').textContent = j.impulseHeightCm.toFixed(1) + ' cm';
+        $('mFltH').textContent = j.flightHeightCm.toFixed(1) + ' cm';
+        $('mVto').textContent = j.takeoffVelMs.toFixed(2) + ' m/s';
+        $('mFt').textContent = Math.round(j.flightTimeMs) + ' ms';
+        $('mPeakP').textContent = Math.round(j.peakPowerW).toLocaleString() + ' W';
+        $('mPeakPWkg').textContent = `${j.relPeakPowerWkg.toFixed(1)} W/kg peak`;
+        $('mMeanP').textContent = Math.round(j.meanPowerW).toLocaleString() + ' W';
+        $('mDepth').textContent = j.cmDepthCm.toFixed(1) + ' cm';
+        $('mTtt').textContent = `Time to TO: ${Math.round(j.timeToTakeoffMs)} ms`;
+        $('mRsi').textContent = j.rsiMod.toFixed(2);
+        $('mLandF').textContent = `Landing: ${j.peakLandingBw.toFixed(2)}× BW`;
+
+        const pts = j.curve || [];
+        if (pts.length < 2) return;
+        const W = 720, H = 265, pad = { t: 24, r: 18, b: 34, l: 50 };
+        const pW = W - pad.l - pad.r, pH = H - pad.t - pad.b;
+        const minT = pts[0].t, maxT = pts[pts.length - 1].t;
+        const maxF = Math.max(1500, Math.ceil((Math.max(...pts.map((p) => p.f), j.peakForceN) * 1.15) / 250) * 250);
+        const xS = (t) => pad.l + ((t - minT) / Math.max(0.01, maxT - minT)) * pW;
+        const yS = (f) => pad.t + pH - (Math.max(0, f) / maxF) * pH;
+        const yBw = yS(j.bwN);
+
+        let h = '';
+        for (let i = 0; i <= 4; i++) {
+          const f = (maxF / 4) * i, y = yS(f);
+          h += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${c.grid}" />`;
+          h += `<text x="${pad.l - 6}" y="${y + 4}" text-anchor="end" fill="${c.muted}" font-size="10">${Math.round(f)}</text>`;
+        }
+
+        // Phase bands
+        const band = (t1, t2, col, op, lbl) => {
+          if (t2 <= t1) return;
+          const x1 = xS(t1), x2 = xS(t2);
+          h += `<rect x="${x1.toFixed(1)}" y="${pad.t}" width="${Math.max(2, x2 - x1).toFixed(1)}" height="${pH}" fill="${col}" fill-opacity="${op}" />`;
+          if (x2 - x1 > 34 && lbl) {
+            h += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="${pad.t + 14}" text-anchor="middle" fill="${col}" font-size="9.5" font-weight="800">${lbl}</text>`;
+          }
+        };
+        band(j.tOnset, j.tMinForce, c.rose, 0.16, 'UNWEIGHT');
+        band(j.tMinForce, j.tBottom, c.amber, 0.16, 'BRAKE');
+        band(j.tBottom, j.tTakeoff, c.purple, 0.18, 'PROPULSE');
+        band(j.tTakeoff, j.tLanding, c.green, 0.18, 'FLIGHT');
+
+        // Body Weight line
+        h += `<line x1="${pad.l}" y1="${yBw.toFixed(1)}" x2="${W - pad.r}" y2="${yBw.toFixed(1)}" stroke="${c.amber}" stroke-dasharray="5 4" stroke-width="1.5" />`;
+        h += `<text x="${pad.l + 5}" y="${(yBw - 5).toFixed(1)}" fill="${c.amber}" font-size="10" font-weight="700">BW ${Math.round(j.bwN)} N</text>`;
+
+        // Curve polyline
+        const poly = pts.map((p) => `${xS(p.t).toFixed(1)},${yS(p.f).toFixed(1)}`).join(' ');
+        h += `<polyline fill="none" stroke="${c.accent}" stroke-width="2.6" stroke-linejoin="round" points="${poly}" />`;
+
+        // Peak propulsion dot
+        const xPk = xS(j.tPeakForce), yPk = yS(j.peakForceN);
+        h += `<circle cx="${xPk.toFixed(1)}" cy="${yPk.toFixed(1)}" r="4.5" fill="${c.rose}" stroke="#fff" stroke-width="1.5" />`;
+        h += `<text x="${xPk.toFixed(1)}" y="${Math.max(pad.t + 26, yPk - 8).toFixed(1)}" text-anchor="middle" fill="${c.rose}" font-size="10.5" font-weight="800">Peak ${Math.round(j.peakForceN)} N (${j.relPeakForceBw.toFixed(2)}×)</text>`;
+
+        // Key time ticks
+        h += `<text x="${xS(j.tOnset).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="${c.muted}" font-size="9.5">Onset</text>`;
+        h += `<text x="${xS(j.tTakeoff).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="${c.green}" font-size="9.5" font-weight="700">Takeoff</text>`;
+        h += `<text x="${xS(j.tLanding).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="${c.green}" font-size="9.5" font-weight="700">Landing</text>`;
+        svg.innerHTML = h;
+      }
+
+      function renderClassChart() {
+        const svg = $('classChartSvg');
+        const c = themeCols();
+        const list = ui.jumps;
+        const showBench = $('benchToggle').checked;
+        const showAnimals = $('animalToggle').checked;
+        const W = 640, H = 320, pad = { t: 24, r: 22, b: 44, l: 48 };
+        const pW = W - pad.l - pad.r, pH = H - pad.t - pad.b;
+
+        const maxData = list.length ? Math.max(...list.map(primaryHeight)) : 45;
+        let maxY = Math.max(60, Math.ceil((maxData + 10) / 10) * 10);
+        if (showBench) maxY = Math.max(maxY, 85);
+        if (showAnimals) maxY = Math.max(maxY, 190);
+        const yS = (v) => pad.t + pH - (v / maxY) * pH;
+
+        let h = '';
+        const step = showAnimals ? 30 : 20;
+        for (let v = 0; v <= maxY; v += step) {
+          const y = yS(v);
+          h += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${c.grid}" />`;
+          h += `<text x="${pad.l - 7}" y="${y + 4}" text-anchor="end" fill="${c.muted}" font-size="10.5">${v} cm</text>`;
+        }
+
+        const refs = [];
+        if (showBench) {
+          refs.push({ v: 36, lbl: 'School Avg (36 cm)', col: c.muted });
+          refs.push({ v: 50, lbl: 'Premier League (50 cm)', col: c.accent });
+          refs.push({ v: 74, lbl: 'NBA Avg (74 cm)', col: c.purple });
+        }
+        if (showAnimals) {
+          refs.push({ v: 180, lbl: 'Kangaroo (180 cm)', col: c.amber });
+        }
+        refs.forEach((r) => {
+          if (r.v > maxY) return;
+          const y = yS(r.v);
+          h += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${r.col}" stroke-dasharray="5 4" stroke-width="1.3" />`;
+          h += `<text x="${W - pad.r}" y="${y - 4}" text-anchor="end" fill="${r.col}" font-size="10" font-weight="700">${r.lbl}</text>`;
+        });
+
+        if (!list.length) {
+          h += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${c.muted}" font-size="13.5">Class vertical jump bars will build live here as pupils jump!</text>`;
+        } else {
+          const bestVal = Math.max(...list.map(primaryHeight));
+          const slotW = pW / list.length;
+          const barW = Math.min(44, Math.max(12, slotW * 0.65));
+          list.forEach((j, idx) => {
+            const val = primaryHeight(j);
+            const x = pad.l + idx * slotW + (slotW - barW) / 2;
+            const y = yS(val);
+            const bh = Math.max(3, pad.t + pH - y);
+            const isSel = j.id === ui.selectedId;
+            const col = val === bestVal ? c.amber : (isSel ? c.purple : c.accent);
+            h += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${col}" />`;
+            if (list.length <= 22) {
+              h += `<text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="10.5" font-weight="800">${val.toFixed(1)}</text>`;
+              h += `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 16}" text-anchor="middle" fill="${c.muted}" font-size="10">#${idx + 1}</text>`;
+            }
+          });
+        }
+        svg.innerHTML = h;
+      }
+
+      function buildPrintSheet() {
+        const list = ui.jumps;
+        const heights = list.map(primaryHeight);
+        const totalM = heights.reduce((a, b) => a + b, 0) / 100;
+        const meanH = list.length ? (totalM * 100) / list.length : 0;
+        const maxH = list.length ? Math.max(...heights) : 0;
+        const maxP = list.length ? Math.max(...list.map((j) => j.relPeakPowerWkg)) : 0;
+        const dt = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+        $('printSheet').innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #0284c7; padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <div style="display:flex; gap:12px; margin-bottom:6px;">
+                <img src="{{CCCU_LOGO}}" style="height:42px;" />
+                <img src="{{SPORTSLAB_LOGO}}" style="height:42px;" />
+              </div>
+              <h2 style="font-size:1.3rem;">SportsLab @ CCCU — Live Kistler CMJ Class Summary</h2>
+              <div style="font-size:0.85rem; color:#475569;">Date: ${dt} • Anonymous Group Report (Zero PII • Mass Shielded)</div>
+            </div>
+            <div style="font-size:0.78rem; color:#059669; font-weight:700;">1000 Hz Kistler Force Plate</div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px;">
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div style="font-size:0.72rem; color:#475569;">JUMPS RECORDED</div><div style="font-size:1.4rem; font-weight:800; color:#0284c7;">${list.length}</div></div>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div style="font-size:0.72rem; color:#475569;">CLASS MEAN HEIGHT</div><div style="font-size:1.4rem; font-weight:800; color:#059669;">${meanH.toFixed(1)} cm</div></div>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div style="font-size:0.72rem; color:#475569;">BEST JUMP HEIGHT</div><div style="font-size:1.4rem; font-weight:800; color:#d97706;">${maxH.toFixed(1)} cm</div></div>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;"><div style="font-size:0.72rem; color:#475569;">TOP REL. POWER</div><div style="font-size:1.4rem; font-weight:800; color:#e11d48;">${maxP.toFixed(1)} W/kg</div></div>
+          </div>
+          <div style="font-size:0.88rem; line-height:1.5; margin-bottom:12px;">
+            <strong>Combined Class Jump Height:</strong> ${totalM.toFixed(2)} m &nbsp;|&nbsp;
+            <strong>Method:</strong> ${ui.method === 'impulse' ? 'Impulse–Momentum (h = v² / 2g)' : 'Flight Time (h = ⅛gt²)'}
+          </div>
+          <p style="font-size:0.84rem; color:#334155;">All jumps were captured live at 1000 Hz on the SportsLab @ CCCU Kistler Force Platform. Anonymous IDs only; no student names or body masses are stored or printed.</p>
+        `;
+      }
+
+      function renderAll() {
+        updateHeaderAndCue();
+        drawOscilloscope();
+        renderKpisAndTable();
+        renderClassChart();
+      }
+
+      let boardsLoaded = false;
+      async function pollAll() {
+        try {
+          const res = await fetch('/api/state', { cache: 'no-store' });
+          const data = await res.json();
+          ui.status = data.status;
+          ui.live = data.live;
+          ui.oscPts = data.osc || [];
+          ui.jumps = data.jumps || [];
+
+          if (!boardsLoaded && data.boards && data.boards.length) {
+            boardsLoaded = true;
+            $('boardSelect').innerHTML = data.boards.map((b) =>
+              `<option value="${b.value}" ${b.selected ? 'selected' : ''}>${esc(b.name)} (${b.value})</option>`
+            ).join('');
+            if (data.plates && data.plates.length) {
+              platesMeta = data.plates;
+              $('plateSelect').innerHTML = data.plates.map((p) => {
+                const desc = p.key === '__BIOWARE_CONFIG__'
+                  ? p.name
+                  : `${p.name} (${p.type}${p.serial ? ' • SN ' + p.serial : ''})${p.activeInBioWare ? ' ★' : ''}`;
+                return `<option value="${esc(p.key)}" ${p.key === (data.status.plateKey || '') ? 'selected' : ''}>${esc(desc)}</option>`;
+              }).join('');
+              syncPitUi(data.status.pit || 'A');
+            }
+            if (!data.status.hasDataServer) {
+              $('sourceSelect').value = 'simulator';
+              $('simJumpBtn').style.display = 'inline-block';
+            }
+          }
+
+          if (ui.jumps.length > ui.lastJumpCount) {
+            ui.selectedId = ui.jumps[ui.jumps.length - 1].id;
+            ui.lastJumpCount = ui.jumps.length;
+          } else if (ui.jumps.length < ui.lastJumpCount) {
+            ui.lastJumpCount = ui.jumps.length;
+          }
+
+          renderAll();
+        } catch (e) {
+          $('connPill').className = 'pill pill-rose';
+          $('connText').textContent = 'App Closed / Offline';
+        }
+      }
+
+      // 20 fps smooth polling for live oscilloscope & instant jump updates
+      setInterval(pollAll, 50);
+      pollAll();
+    })();
+  </script>
+</body>
+</html>
